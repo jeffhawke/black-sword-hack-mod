@@ -42,7 +42,7 @@ export default class BackgroundDialog extends FormApplication {
                 index:       parseInt(object.index),
                 key:         object.key,
                 name:        object.name,
-                stats:       mergeObject({}, object.stats),
+                stats:       foundry.utils.mergeObject({}, object.stats),
                 unique:      object.unique});
     }
 
