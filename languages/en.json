@@ -549,6 +549,7 @@
       "spiritName": "Name",
       "spirits": "Spirits",
       "statBonuses": "Stat Bonuses",
+      "statBonusValues": "Stat Bonus/Malus Values",
       "story": "Story",
       "wealth": "Wealth",
       "weaponKind": "Type",

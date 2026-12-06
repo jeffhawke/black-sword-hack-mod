@@ -12,6 +12,9 @@ const STARTING_OBJECT = {description: "",
                                       wisdom:       "+0"},
                          unique:     false};
 
+const STAT_ATTRIBUTES   = ["charisma", "constitution", "dexterity", "intelligence", "strength", "wisdom"];
+const STAT_BONUS_VALUES = ["+3", "+2", "+1", "+0", "-1", "-2", "-3"];
+
 
 export default class BackgroundDialog extends FormApplication {
     static get defaultOptions() {
@@ -66,7 +69,26 @@ export default class BackgroundDialog extends FormApplication {
 
 
     getData(options = {}) {
-        return super.getData();
+        let data    = super.getData();
+        let bonuses = {};
+
+        STAT_ATTRIBUTES.forEach((attribute) => {
+            let current = `${(this.object.stats ? this.object.stats[attribute] : "")}`.trim();
+
+            if(current === "0" || !STAT_BONUS_VALUES.includes(current)) {
+                current = "+0";
+            }
+
+            bonuses[attribute] = STAT_BONUS_VALUES.map((value) => {
+                return({label:    (value === "+0" ? "0" : value),
+                        selected: (value === current),
+                        value:    value});
+            });
+        });
+
+        data.statBonuses = bonuses;
+
+        return(data);
     }
 
     activateListeners(html) {

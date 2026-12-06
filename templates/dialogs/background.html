@@ -8,31 +8,55 @@
         </div>
         <input type="hidden" name="key" value={{object.key}}>
 
-        <label class="bsh-label">{{localize "bsh.headers.statBonuses"}}</label>
+        <label class="bsh-label">{{localize "bsh.headers.statBonusValues"}}</label>
         <div class="bsh-backgrounds-stats-list">
             <div class="bsh-backgrounds-stats-entry">
                 <p>STR</p>
-                <input type="text" name="strength" value="{{object.stats.strength}}">
+                <select name="strength" class="bsh-select">
+                    {{#each statBonuses.strength as |option|}}
+                    <option value="{{option.value}}"{{#if option.selected}} selected{{/if}}>{{option.label}}</option>
+                    {{/each}}
+                </select>
             </div>
-            <div class="bsh-backgrounds-stats-entry" value="+0">
+            <div class="bsh-backgrounds-stats-entry">
                 <p>DEX</p>
-                <input type="text" name="dexterity" value="{{object.stats.dexterity}}">
+                <select name="dexterity" class="bsh-select">
+                    {{#each statBonuses.dexterity as |option|}}
+                    <option value="{{option.value}}"{{#if option.selected}} selected{{/if}}>{{option.label}}</option>
+                    {{/each}}
+                </select>
             </div>
-            <div class="bsh-backgrounds-stats-entry" value="+0">
+            <div class="bsh-backgrounds-stats-entry">
                 <p>CON</p>
-                <input type="text" name="constitution" value="{{object.stats.constitution}}">
+                <select name="constitution" class="bsh-select">
+                    {{#each statBonuses.constitution as |option|}}
+                    <option value="{{option.value}}"{{#if option.selected}} selected{{/if}}>{{option.label}}</option>
+                    {{/each}}
+                </select>
             </div>
-            <div class="bsh-backgrounds-stats-entry" value="+0">
+            <div class="bsh-backgrounds-stats-entry">
                 <p>INT</p>
-                <input type="text" name="intelligence" value="{{object.stats.intelligence}}">
+                <select name="intelligence" class="bsh-select">
+                    {{#each statBonuses.intelligence as |option|}}
+                    <option value="{{option.value}}"{{#if option.selected}} selected{{/if}}>{{option.label}}</option>
+                    {{/each}}
+                </select>
             </div>
-            <div class="bsh-backgrounds-stats-entry" value="+0">
+            <div class="bsh-backgrounds-stats-entry">
                 <p>WIS</p>
-                <input type="text" name="wisdom" value="{{object.stats.wisdom}}">
+                <select name="wisdom" class="bsh-select">
+                    {{#each statBonuses.wisdom as |option|}}
+                    <option value="{{option.value}}"{{#if option.selected}} selected{{/if}}>{{option.label}}</option>
+                    {{/each}}
+                </select>
             </div>
-            <div class="bsh-backgrounds-stats-entry" value="+0">
+            <div class="bsh-backgrounds-stats-entry">
                 <p>CHA</p>
-                <input type="text" name="charisma" value="{{object.stats.charisma}}">
+                <select name="charisma" class="bsh-select">
+                    {{#each statBonuses.charisma as |option|}}
+                    <option value="{{option.value}}"{{#if option.selected}} selected{{/if}}>{{option.label}}</option>
+                    {{/each}}
+                </select>
             </div>
         </div>
 

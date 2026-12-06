@@ -194,6 +194,11 @@
     text-align: center;
 }
 
+.bsh-backgrounds-stats-entry select {
+    max-width: 60px;
+    text-align: center;
+}
+
 .bsh-backgrounds-stats-list {
     align-items: center;
     display: grid;
