@@ -26,6 +26,7 @@ function getBackgrounds(firstOriginKey, ...otherOriginKeys) {
             } else {
                 background.origin = origin.id;
             }
+            background.originName = origin.name;
             backgrounds.push(background);
         });
     });

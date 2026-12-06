@@ -55,7 +55,12 @@ export default class CharacterSheet extends foundry.appv1.sheets.ActorSheet {
         }
 
         context.backgrounds.forEach((background) => {
-            background.originLocaleKey = `bsh.origins.${background.origin}.name`;
+            let isClassic = !!background.localeKeys;
+
+            background.label           = (isClassic ? game.i18n.localize(background.localeKeys.label) : background.name);
+            background.descriptionText = (isClassic ? game.i18n.localize(background.localeKeys.description) : background.description);
+            background.originLabel     = (isClassic ? game.i18n.localize(`bsh.origins.${background.origin}.name`)
+                                                      : (background.originName ? background.originName : background.origin));
         });
 
         return(context);
