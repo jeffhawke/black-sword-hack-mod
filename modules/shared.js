@@ -81,6 +81,113 @@ export function calculateCharacterData(context, configuration) {
 }
 
 /**
+ * Returns the backgrounds defined on a custom origin item. They are stored as
+ * an array of JSON strings in the origin's data.
+ */
+function getOriginBackgrounds(origin) {
+    let backgrounds = (origin.system ? origin.system.backgrounds : origin.backgrounds) || [];
+
+    return(backgrounds.map((background) => {
+        try {
+            return(JSON.parse(background));
+        } catch(error) {
+            console.error(`Unable to parse the background '${background}' of the origin '${origin.name}'.`);
+            return(null);
+        }
+    }).filter((background) => background !== null));
+}
+
+/**
+ * Normalises a background into the shape used by the calculation: one numeric
+ * modifier for each attribute. Classic backgrounds store their modifiers as
+ * numbers in 'attributes', custom backgrounds store them as strings in 'stats'
+ * (e.g. "+1").
+ */
+function normaliseBackground(background) {
+    let attributes = {};
+
+    ["charisma", "constitution", "dexterity", "intelligence", "strength", "wisdom"].forEach((attribute) => {
+        let value = 0;
+
+        if(background.attributes && background.attributes[attribute] !== undefined) {
+            value = parseInt(background.attributes[attribute], 10);
+        } else if(background.stats && background.stats[attribute] !== undefined) {
+            value = parseInt(`${background.stats[attribute]}`.trim().replace("+", ""), 10);
+        }
+
+        attributes[attribute] = (isNaN(value) ? 0 : value);
+    });
+
+    return({attributes:  attributes,
+            description: background.description,
+            key:         background.key,
+            name:        background.name,
+            origin:      background.origin,
+            unique:      background.unique});
+}
+
+/**
+ * Looks for a background key in the custom origin items of the world. A custom
+ * background key carries the id of its origin item as a prefix, followed by a
+ * "#" and the key of the background itself ("<originId>#<originId>-<name>").
+ */
+function findCustomBackground(key) {
+    let origins = game.items.filter((item) => item.type === "origin");
+    let parts   = key.split("#");
+    let suffix  = parts[parts.length - 1];
+    let all     = [];
+
+    origins.forEach((origin) => all.push(...getOriginBackgrounds(origin)));
+
+    let background = all.find((entry) => entry.key === key);
+
+    if(!background) {
+        let scoped = all;
+
+        if(parts.length > 1) {
+            let origin = origins.find((item) => item.id === parts[0]);
+
+            if(origin) {
+                scoped = getOriginBackgrounds(origin);
+            }
+        }
+
+        // References written before the "<originId>#" key migration only share
+        // the part after the last "#" with the stored key.
+        background = scoped.find((entry) => `${entry.key}`.split("#").pop() === suffix);
+    }
+
+    return(background);
+}
+
+/**
+ * Resolves a background reference stored on a character into its definition,
+ * whether the background belongs to a classic origin or to a custom one. Both
+ * sources are always tried, because the reference itself identifies where the
+ * background comes from.
+ */
+export function getBackgroundData(reference, configuration) {
+    let key = `${(reference && reference.key !== undefined ? reference.key : reference)}`.trim();
+
+    if(key === "" || key === "undefined" || key === "null") {
+        return(undefined);
+    }
+
+    let background = findCustomBackground(key);
+
+    if(!background && configuration && configuration.backgroundList) {
+        background = configuration.backgroundList[key.split("#").pop()];
+    }
+
+    if(!background) {
+        console.warn(`Unable to find a background matching the key '${key}'.`);
+        return(undefined);
+    }
+
+    return(normaliseBackground(background));
+}
+
+/**
  * This function calculates the final values for the characters attribute
  * values.
  */
@@ -91,26 +198,14 @@ export function calculateAttributeValues(data, configuration) {
                            intelligence: data.attributes.intelligence,
                            wisdom:       data.attributes.wisdom,
                            strength:     data.attributes.strength};
-    let backgroundNames = [data.backgrounds.first,
-                           data.backgrounds.second,
-                           data.backgrounds.third].map((name) => {
-                               if(name.includes("#")) {
-                                   let parts = name.split("#");
-                                   return(parts[parts.length - 1]);
-                               } else {
-                                   return(name);
-                               }
-                           });
-
-    let backgrounds     = [];
-
-    backgroundNames.forEach((name) => backgrounds.push(configuration.backgroundList[name]));
+    let backgrounds = [data.backgrounds.first,
+                       data.backgrounds.second,
+                       data.backgrounds.third].map((reference) => getBackgroundData(reference, configuration))
+                                               .filter((background) => background);
 
     backgrounds.forEach((e) => {
-        if(e && e.attributes) {
-            for(let attribute in e.attributes) {
-                calculated[attribute] += e.attributes[attribute];
-            }
+        for(let attribute in e.attributes) {
+            calculated[attribute] += e.attributes[attribute];
         }
     });
 
