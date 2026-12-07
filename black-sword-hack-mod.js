@@ -2,7 +2,7 @@ import {BSHActor} from './modules/documents/bsh_actor.js';
 import BSHCombat from './modules/combat.js';
 import {BSHConfiguration} from './modules/configuration.js';
 import {CLASSIC_ORIGINS} from './modules/constants.js';
-import {runMigrations} from './modules/migrations.js';
+import {migrateIfNeeded} from './modules/migrations.js';
 import {BSHItem} from './modules/documents/bsh_item.js';
 import CharacterSheet from './modules/sheets/character-sheet.js';
 import ConsumableSheet from './modules/sheets/consumable-sheet.js';
@@ -71,6 +71,11 @@ Hooks.once("init", function() {
                                                                  name:    game.i18n.localize("bsh.settings.options.customOrigins.title"),
                                                                  scope:   "world",
                                                                  type:    Boolean});
+
+    game.settings.register("black-sword-hack-mod", "migrationsVersion", {config:  false,
+                                                                      default: 0,
+                                                                      scope:   "world",
+                                                                      type:    Number});
 
     game.keybindings.register("black-sword-hack-mod", "bsh-roll-modifier-adv", { 
         name: "Roll Modifier for advantage roll",
@@ -328,5 +333,5 @@ Hooks.once("init", function() {
 });
 
 Hooks.once("ready", function() {
-    setTimeout(runMigrations, 500);
+    setTimeout(migrateIfNeeded, 500);
 });
