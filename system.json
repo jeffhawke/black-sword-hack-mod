@@ -30,6 +30,10 @@
       "name": "Français",
       "path": "languages/fr.json"
     }, {
+      "lang": "it",
+      "name": "Italiano",
+      "path": "languages/it.json"
+    }, {
       "lang": "ru",
       "name": "Russian",
       "path": "languages/ru.json"

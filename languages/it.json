@@ -1,0 +1,810 @@
+{
+  "bsh": {
+    "armour": {
+      "heavy": "Pesante (3pt)",
+      "light": "Leggera (1pt)",
+      "medium": "Media (2pt)",
+      "none": "Nessuna (0pt)"
+    },
+    "attributes": {
+      "constitution": {
+        "long": "Costituzione",
+        "short": "COS"
+      },
+      "charisma": {
+        "long": "Carisma",
+        "short": "CAR"
+      },
+      "dexterity": {
+        "long": "Destrezza",
+        "short": "DES"
+      },
+      "intelligence": {
+        "long": "Intelligenza",
+        "short": "INT"
+      },
+      "strength": {
+        "long": "Forza",
+        "short": "FOR"
+      },
+      "wisdom": {
+        "long": "Saggezza",
+        "short": "SAG"
+      }
+    },
+    "backgrounds": {
+      "assassin": {
+        "name": "Assassino (Decadente, Unico)",
+        "description": "<p>Il tuo primo attacco contro un bersaglio ignaro va automaticamente a segno e infligge 2d6 + il tuo livello punti di danno.</p>",
+        "label": "Assassino"
+      },
+      "berserker": {
+        "name": "Berserker (Barbaro, Unico)",
+        "description": "<p>Quando vai in berserk aggiungi 1d6 ai danni che infliggi. I danni che subisci sono divisi per 2. La tua rabbia termina quando ottieni 1 sul d6. Hai bisogno di un <strong>riposo lungo</strong> per poter andare di nuovo in berserk.</p>",
+        "label": "Berserker"
+      },
+      "bodyguard": {
+        "name": "Guardia del Corpo (Civilizzato)",
+        "description": "<p>Se usi un'azione per proteggere un personaggio Vicino durante il tuo turno, assorbi qualsiasi danno dagli attacchi contro di lui, ma lo dividi per due (arrotondando per eccesso).</p>",
+        "label": "Guardia del Corpo"
+      },
+      "bookworm": {
+        "name": "Topo di Biblioteca (Civilizzato)",
+        "description": "<p>Puoi sostituire qualsiasi prova di caratteristica con una prova di <strong>INT</strong> (spiega come e perché la tua conoscenza ti aiuta). Si ricarica dopo un <strong>riposo lungo</strong>.</p>",
+        "label": "Topo di Biblioteca"
+      },
+      "changeling": {
+        "name": "Cambiante (Decadente)",
+        "description": "<p>Sei stato rapito da neonato e cresciuto da gente molto diversa. Scegli due legami fatati.</p>",
+        "label": "Cambiante"
+      },
+      "chieftain": {
+        "name": "Capotribù (Barbaro)",
+        "description": "<p>Puoi usare la Forza invece del Carisma quando cerchi di intimidire qualcuno.</p>",
+        "label": "Capotribù"
+      },
+      "diplomat": {
+        "name": "Diplomatico (Civilizzato)",
+        "description": "<p>Conosci due lingue aggiuntive e sai farti capire da chiunque sia disposto a farlo. Se fai solo parlare, puoi agire per primo all'inizio di qualsiasi turno di combattimento.</p>",
+        "label": "Diplomatico"
+      },
+      "forbidden_knowledge": {
+        "name": "Conoscenza Proibita (Decadente)",
+        "description": "<p>Inizi il gioco con 4 incantesimi scelti casualmente.</p>",
+        "label": "Conoscenza Proibita"
+      },
+      "herbalist": {
+        "name": "Erborista (Barbaro)",
+        "description": "<p>Puoi creare 1d6 dosi di balsami curativi (ognuna ripristina 1d6 PF + livello), droghe allucinogene o veleni (1d6 danni per dose). Hai bisogno di un <strong>riposo lungo</strong> in un ambiente naturale per ricaricarli.</p>",
+        "label": "Erborista"
+      },
+      "hunter": {
+        "name": "Cacciatore (Barbaro)",
+        "description": "<p>In combattimento la tua prima freccia va sempre a segno; aggiungi il tuo livello ai danni.</p>",
+        "label": "Cacciatore"
+      },
+      "inventor": {
+        "name": "Inventore (Civilizzato, Unico)",
+        "description": "<p>Sai costruire 2 meraviglie scientifiche.</p>",
+        "label": "Inventore"
+      },
+      "legionnaire": {
+        "name": "Legionario (Civilizzato)",
+        "description": "<p>Sei abituato a combattere in gruppo. Tre volte per sessione, un alleato <strong>Vicino</strong> può ritirare un tiro di schivata, parata o attacco fallito.</p>",
+        "label": "Legionario"
+      },
+      "pit_fighter": {
+        "name": "Lottatore delle Fosse (Decadente)",
+        "description": "<p>I tuoi danni disarmati sono pari ai tuoi danni armati.</p>",
+        "label": "Lottatore delle Fosse"
+      },
+      "raider": {
+        "name": "Saccheggiatore (Barbaro)",
+        "description": "<p>Quando ottieni un successo critico su un tiro di Attacco infliggi danni pari al tuo punteggio di Forza (senza tirare i danni).</p>",
+        "label": "Saccheggiatore"
+      },
+      "scout": {
+        "name": "Esploratore (Barbaro)",
+        "description": "<p>Ottieni Vantaggio sui tiri di iniziativa.</p>",
+        "label": "Esploratore"
+      },
+      "shaman": {
+        "name": "Sciamano (Barbaro)",
+        "description": "<p>Hai stretto un patto con due spiriti.</p>",
+        "label": "Sciamano"
+      },
+      "snake_blood": {
+        "name": "Sangue di Serpente (Decadente)",
+        "description": "<p>Sei immune ai veleni e al veleno dei serpenti.</p>",
+        "label": "Sangue di Serpente"
+      },
+      "sophist": {
+        "name": "Sofista (Civilizzato)",
+        "description": "<p>Puoi far credere a qualcuno una bugia palese se superi una prova di <strong>CAR</strong>. L'effetto dura un'ora.</p>",
+        "label": "Sofista"
+      },
+      "storyteller": {
+        "name": "Cantastorie (Barbaro)",
+        "description": "<p>Sai sempre 1d4 cose interessanti su oggetti, luoghi o persone (un tiro per sessione). Mentre racconti una storia, il tuo pubblico non nota ciò che accade <strong>Vicino</strong>.</p>",
+        "label": "Cantastorie"
+      },
+      "street_urchin": {
+        "name": "Monello di Strada (Civilizzato)",
+        "description": "<p>Ottieni <strong>Vantaggio</strong> sulle azioni che coinvolgono furtività, borseggio, origliare e conoscenza della strada.</p>",
+        "label": "Monello di Strada"
+      },
+      "surgeon": {
+        "name": "Chirurgo (Civilizzato)",
+        "description": "<p>Effettua una prova di <strong>INT</strong> quando ti prendi cura di qualcuno caduto a 0 PF. Se riesci, tira un d4 sulla tabella Indifeso invece di un d6.</p>",
+        "label": "Chirurgo"
+      },
+      "survivor": {
+        "name": "Sopravvissuto (Barbaro)",
+        "description": "<p>Ti servono 1d6 minuti per trovare qualcosa che possa essere usato come coltello o clava.</p>",
+        "label": "Sopravvissuto"
+      },
+      "swordmaster": {
+        "name": "Maestro di Spada (Civilizzato)",
+        "description": "<p>Puoi usare <strong>DES</strong> invece di <strong>FOR</strong> quando effettui un attacco in mischia con armi a lama a una mano.</p>",
+        "label": "Maestro di Spada"
+      },
+      "vicious": {
+        "name": "Feroce (Decadente)",
+        "description": "<p>Il tuo dado del danno è ora d8 (d6 disarmato).</p>",
+        "label": "Feroce"
+      },
+      "warlock": {
+        "name": "Stregone (Decadente)",
+        "description": "<p>Hai un patto con due demoni.</p>",
+        "label": "Stregone"
+      },
+      "wildling": {
+        "name": "Selvaggio (Barbaro)",
+        "description": "<p>Puoi fare un <strong>riposo lungo</strong> ovunque.</p>",
+        "label": "Selvaggio"
+      }
+    },
+    "births": {
+      "1": "...in una torre ingioiellata di un impero corrotto",
+      "2": "...nell'ombra di una Teocrazia",
+      "3": "...in un bordello nella Città dei Ladri",
+      "4": "...nella brulicante Lega dei Mercanti",
+      "5": "...nelle terre spietate di una tribù del deserto",
+      "6": "...nel covo di una società segreta nell'Estremo Oriente",
+      "7": "...in un palazzo del Califfato",
+      "8": "...tra i tuoi fratelli e sorelle Pitti dopo un'incursione",
+      "9": "...a bordo di una nave lunga dei predoni del Nord",
+      "10": "...nell'ultima città di una specie morente",
+      "11": "...mentre il resto dell'Orda di Ferro attaccava una carovana",
+      "12": "...in una fattoria isolata di frontiera",
+      "13": "...in una fortezza bruciata dai nemici della tua famiglia",
+      "14": "...nelle rovine di un palazzo di cristallo",
+      "15": "...in mezzo a un accampamento di mercenari",
+      "16": "...su un'isola tropicale poco prima che affondasse",
+      "17": "...in un manicomio in fondo alla Città Proibita",
+      "18": "...dentro un uomo di vimini che stava per essere bruciato",
+      "19": "...in cima a una piramide nera",
+      "20": "...in un uragano evocato da tua madre",
+      "barbarian": {
+        "1": "...in un campo di schiavi.",
+        "2": "...su un'isola poco prima dell'arrivo degli invasori.",
+        "3": "...durante l'ultima incursione del tuo clan.",
+        "4": "...nell'accampamento di un esercito invasore prima che ti rapissero",
+        "5": "...sotto un sole spietato, nel territorio di una tribù del deserto.",
+        "6": "...nella capanna di un druido bandito.",
+        "7": "...in un cerchio di pietre evitato dalla tua gente",
+        "8": "...tra i tuoi fratelli e sorelle Pitti dopo una battaglia sanguinosa.",
+        "9": "...a bordo di una nave lunga piena di predoni del Nord.",
+        "10": "...nove mesi dopo che un mercenario straniero aveva sposato tua madre.",
+        "11": "...mentre il resto dell'Orda di Ferro attaccava una carovana.",
+        "12": "...in un regno civilizzato, ma fosti scambiato come ostaggio.",
+        "13": "...in una rete di caverne governata da strani insetti.",
+        "14": "...in un palazzo, poco dopo saccheggiato dalla tua tribù adottiva.",
+        "15": "...la notte in cui il tuo clan bruciò la capitale dell'Impero.",
+        "16": "...in una radura, denunciato dai druidi come un presagio oscuro.",
+        "17": "...sull'ultima nave di un clan di marinai.",
+        "18": "...dentro una statua di vimini che stava per essere bruciata.",
+        "19": "...sulla nave straniera che riportava la tua famiglia a casa.",
+        "20": "...in mezzo a una battaglia contro i tuoi conquistatori."
+      },
+      "civilized": {
+        "1": "...nei peggiori bassifondi della città.",
+        "2": "...nell'ombra di una teocrazia.",
+        "3": "...a bordo di una nave appestata, in qualche modo l'unico sopravvissuto.",
+        "4": "...in una frenetica città mineraria.",
+        "5": "...durante una spedizione alla ricerca di una città mitica.",
+        "6": "...per strada, mentre la tua famiglia fuggiva dalle forze rivoluzionarie.",
+        "7": "...in una terra straniera dopo che la nave dei tuoi genitori fece naufragio.",
+        "8": "...dentro un pentacolo di evocazione, vicino al corpo dello stregone.",
+        "9": "...su un'isola prigione dove vengono inviati gli oppositori politici del monarca.",
+        "10": "...il giorno in cui il re fu decapitato da tuo padre.",
+        "11": "...a bordo di una nave inviata a trovare una nuova rotta marittima.",
+        "12": "...nell'accademia militare dove insegnavano i tuoi genitori.",
+        "13": "...in una fortezza poi bruciata dai nemici della tua famiglia.",
+        "14": "...nella villa più grande del quartiere mercantile della città.",
+        "15": "...in mezzo a un accampamento di mercenari.",
+        "16": "...in una comunità religiosa isolata.",
+        "17": "...nel maniero fatiscente della tua famiglia in rovina.",
+        "18": "...in una fattoria isolata di frontiera.",
+        "19": "...nel palazzo più ricco del Califfato.",
+        "20": "...nel covo della gilda degli assassini."
+      },
+      "decadent": {
+        "1": "...in una torre ingioiellata, simbolo di un impero corrotto.",
+        "2": "...nella caserma dei soldati schiavi.",
+        "3": "...in un bordello malfamato della Città dei Ladri.",
+        "4": "...nei campi di papaveri del più grande stregone della Corte.",
+        "5": "...nella necropoli dove sei stato cresciuto dai fantasmi.",
+        "6": "...in un museo, come parte dell'esposizione permanente.",
+        "7": "...nelle rovine di un palazzo di cristallo.",
+        "8": "...dentro una creatura mostruosa uccisa dai tuoi genitori adottivi.",
+        "9": "...come vaso per l'anima di un nobile morente. Il rituale fallì.",
+        "10": "...nell'ultima città di una specie morente.",
+        "11": "...coperto del sangue della tua stessa gente dopo un'evocazione fallita.",
+        "12": "...negli alloggi dei campioni dell'arena.",
+        "13": "...nei quartieri dei servi della torre di un vampiro.",
+        "14": "...sotto il palazzo dell'Imperatrice, tra i suoi schiavi.",
+        "15": "...nei giardini inariditi di una città del deserto morente.",
+        "16": "...su un'isola tropicale, proprio mentre iniziava ad affondare.",
+        "17": "...in un manicomio in fondo alla Città Proibita.",
+        "18": "...nel laboratorio dell'alchimista che chiamavi padre.",
+        "19": "...in cima a una piramide di ossidiana rossa.",
+        "20": "...in un uragano evocato da tua madre."
+      }
+    },
+    "blurbs": {
+      "base_attributes": "I valori sottostanti sono i valori base delle tue caratteristiche. Saranno modificati dai tuoi retroterra per generare i tuoi valori effettivi. Le modifiche ai valori delle caratteristiche e ai retroterra qui aggiorneranno i tuoi valori effettivi.",
+      "critical_failure": "Tira immediatamente il tuo dado Rovina!",
+      "defend_fumble": "La tua armatura non ti protegge dal danno di questo attacco!",
+      "random_generation": "Cliccando sul pulsante sottostante genererai casualmente tutti i dettagli del tuo personaggio secondo le regole predefinite del sistema. Nota che questo sovrascriverà le impostazioni attuali del personaggio - sei stato avvertito!",
+      "stories": "Le storie determinano il tuo livello. Più storie hai sopravvissuto, più alto sarà il tuo livello. L'elenco sottostante registra le storie a cui hai preso parte e il livello che ti conferiscono. Ricorda di scegliere anche i tuoi doni e i bonus alle caratteristiche quando raggiungi il livello adeguato."
+    },
+    "buttons": {
+      "cancel": "Annulla",
+      "random_generation": "Genera un Personaggio Casuale!",
+      "rollIt": "Tira!",
+      "save": "Salva"
+    },
+    "controls": {
+      "titles": {
+        "longRest": "Fai un riposo lungo",
+        "shortRest": "Fai un riposo breve"
+      }
+    },
+    "creatures": {
+      "actions": {
+        "attributes": {
+          "title": "Prova Caratteristiche"
+        },
+        "info": {
+          "dismiss": "Chiudi",
+          "noDescription": "<center>Nessuna descrizione fornita per questa azione.</center>",
+          "title": "Descrizione dell'Azione"
+        }
+      }
+    },
+    "data": {
+      "descriptions": {
+        "armedDamage": "danno",
+        "doom": "rovina",
+        "unarmedDamage": "danno",
+        "usageDie": "dado d'uso"
+      }
+    },
+    "dialogs": {
+      "titles": {
+        "background": "Retroterra"
+      }
+    },
+    "dice": {
+      "d4": "1d4",
+      "d6": "1d6",
+      "d8": "1d8",
+      "d10": "1d10",
+      "d12": "1d12",
+      "d20": "1d20",
+      "exhausted": "Esausto"
+    },
+    "diceModifiers": {
+      "bonus": {
+        "stronger": "Bonus Maggiore (-3)",
+        "strong": "Bonus Forte (-2)",
+        "weak": "Bonus Debole (-1)"
+      },
+      "malus": {
+        "stronger": "Malus Maggiore (+3)",
+        "strong": "Malus Forte (+2)",
+        "weak": "Malus Debole (+1)"
+      },
+      "neutral": "Nessun Modificatore (0)"
+    },
+    "demons": {
+      "tableName": "Vendetta del Demone"
+    },
+    "doom": {
+      "die": {
+        "upgraded": "Dado Rovina Migliorato a 1d8"
+      }
+    },
+    "errors": {
+      "actors": {
+        "notFound": "Impossibile trovare il personaggio richiesto.",
+        "notOwned": "Non puoi tirare un dado per un personaggio che non possiedi."
+      },
+      "attributes": {
+        "invalid": "Impostazione della caratteristica del personaggio non trovata. Questo è un bug!",
+        "missing": "Impostazione dell'attributo dell'elemento non trovata sull'elemento. Questo è un bug!",
+        "notFound": "Impossibile trovare un'impostazione valida per il tiro della caratteristica."
+      },
+      "items": {
+        "notFound": "Impossibile trovare l'oggetto specificato.",
+        "unavailable": "Impossibile reimpostare il dado d'uso dell'oggetto perché la quantità attuale è zero.",
+        "owned": {
+          "notFound": "Impossibile trovare l'oggetto e/o il suo proprietario."
+        }
+      },
+      "origins": {
+        "custom": {
+          "inactive": "Devi attivare le origini personalizzate dei personaggi nelle impostazioni del gioco per poterle usare."
+        }
+      },
+      "spells": {
+        "notFound": "Impossibile trovare l'incantesimo specificato."
+      },
+      "usageDie": {
+        "exhausted": "Impossibile effettuare il tiro del dado d'uso perché il dado è attualmente esaurito.",
+        "notFound": "Impossibile trovare i dettagli del dado d'uso dell'oggetto."
+      },
+      "weapons": {
+        "notFound": "Impossibile trovare l'arma specificata.",
+        "unowned": "L'arma specificata non è posseduta e non può essere usata."
+      }
+    },
+    "fields": {
+      "labels": {
+        "advantage": "Vantaggio",
+        "adventureName": "Nome della Storia",
+        "armourDescription": "Descrizione dell'Armatura",
+        "armourType": "Tipo di Armatura",
+        "attribute": "Caratteristica",
+        "attributeBonus": "Bonus di Caratteristica",
+        "backgroundFreeform": "Retroterra (Qualsiasi Origine)",
+        "backgroundFromOrigin": "Retroterra (Dall'Origine)",
+        "bonusPenalty": "Bonus/Penalità",
+        "birth": "Nato...",
+        "coins": "Monete",
+        "damage": "Danno",
+        "damageArmed": "Danno con Armi",
+        "damageUnarmed": "Danno Disarmato",
+        "description": "Descrizione",
+        "disadvantage": "Svantaggio",
+        "doomDie": "Rovina",
+        "doomDieUpgrade": "Miglioramento del Dado Rovina",
+        "equipmentNotes": "Note sull'equipaggiamento",
+        "firstBackground": "Retroterra 1",
+        "gift": "Dono",
+        "hands": "Mani",
+        "hitPoints": "PF",
+        "hitPointsCurrent": "PF (Attuali)",
+        "hitPointsMaximum": "PF (Massimi)",
+        "languageNotes": "Note sulle lingue",
+        "level": "Livello",
+        "name": "Nome",
+        "nextLevel": "Prossimo Livello",
+        "numberOfSessions": "Numero di sessioni",
+        "opponentLevel": "Livello dell'avversario",
+        "origin": "Origine",
+        "otherPossessions": "Altri Possedimenti",
+        "playerName": "Giocatore",
+        "power": "Potere",
+        "quantity": "Quantità",
+        "rarity": "Rarità",
+        "requiredForNextLevel": "Richiesto per il prossimo livello",
+        "resistances": "Resistenze",
+        "rollType": "Tipo di Tiro",
+        "secondBackground": "Retroterra 2",
+        "shield": "Scudo?",
+        "standardRoll": "Standard",
+        "stories": "Storie",
+        "storyForLevel": "Storia per il livello",
+        "thirdBackground": "Retroterra 3",
+        "title": "Titolo",
+        "threat": "Livello di Minaccia",
+        "type": "Tipo",
+        "unique": "Unico",
+        "usageDie": "Dado d'Uso",
+        "usageDieMax": "Dado d'Uso Massimo",
+        "value": "Valore",
+        "vulnerabilities": "Vulnerabilità",
+        "whatHappened": "Cosa è successo dall'ultima volta"
+      },
+      "titles": {
+        "calculatedAttribute": "Consulta la scheda Basi per modificare le tue caratteristiche.",
+        "castSpell": "Lancia questo incantesimo.",
+        "criticalFailure": "Fallimento Critico!",
+        "criticalSuccess": "Successo Critico!",
+        "decrementConsumable": "Riduci la quantità dell'oggetto.",
+        "deleteConsumable": "Elimina questo oggetto.",
+        "deleteDemon": "Elimina questo demone.",
+        "deleteEquipment": "Elimina questo oggetto.",
+        "deleteGift": "Elimina questo dono.",
+        "deleteSpell": "Elimina questo incantesimo.",
+        "deleteSpirit": "Elimina questo spirito.",
+        "deleteWeapon": "Elimina quest'arma.",
+        "dieRolls": {
+          "armedDamage": "Tiro Danno (Armi)",
+          "attributes": {
+            "constitution": "Prova di Costituzione",
+            "charisma": "Prova di Carisma",
+            "dexterity": "Prova di Destrezza",
+            "intelligence": "Prova di Intelligenza",
+            "strength": "Prova di Forza",
+            "wisdom": "Prova di Saggezza"
+          },
+          "damage": "Tiro Danno",
+          "unarmedDamage": "Tiro Danno (Disarmato)"
+        },
+        "failure": "Fallito",
+        "incrementConsumable": "Incrementa la quantità dell'oggetto.",
+        "resetAllDemons": "Reimposta lo stato per l'invocazione demoniaca.",
+        "resetAllSpells": "Reimposta lo stato di tutti gli incantesimi.",
+        "resetAllSpirits": "Reimposta lo stato per l'invocazione spirituale.",
+        "resetConsumable": "Reimposta il dado d'uso (richiede quantità disponibile).",
+        "resetSpell": "Reimposta lo stato di questo incantesimo.",
+        "rollAttack": "Tira l'attacco per l'arma.",
+        "rollAttributeTest": "Tira una prova di caratteristica.",
+        "rollDodge": "Tira per difenderti (Schivata).",
+        "rollInitiative": "Tira Iniziativa.",
+        "rollParry": "Tira per difenderti (Parata).",
+        "rollPerception": "Tira Percezione.",
+        "rollDie": "Tira il dado.",
+        "rollArmedDamage": "Tira il dado del danno con armi.",
+        "rollUnarmedDamage": "Tira il dado del danno disarmato.",
+        "success": "Successo!",
+        "summonDemon": "Evoca questo demone.",
+        "summonSpirit": "Evoca questo spirito."
+      }
+    },
+    "gifts": {
+      "fortressOfTheMind": {
+        "label": "Fortezza della Mente",
+        "name": "Fortezza della Mente (Equilibrio)"
+      },
+      "meditation": {
+        "label": "Meditazione",
+        "name": "Meditazione (Equilibrio)"
+      },
+      "secondWind": {
+        "label": "Secondo Respiro",
+        "name": "Secondo Respiro (Equilibrio)"
+      },
+      "spiritAlliance": {
+        "label": "Alleanza Spiritica",
+        "name": "Alleanza Spiritica (Equilibrio)"
+      },
+      "survivorsLuck": {
+        "label": "Fortuna dei Sopravvissuti",
+        "name": "Fortuna dei Sopravvissuti (Equilibrio)"
+      },
+      "armorOfScars": {
+        "label": "Armatura di Cicatrici",
+        "name": "Armatura di Cicatrici (Caos)"
+      },
+      "bloodlust": {
+        "label": "Bramosia di Sangue",
+        "name": "Bramosia di Sangue (Caos)"
+      },
+      "darkRevelation": {
+        "label": "Rivelazione Oscura",
+        "name": "Rivelazione Oscura (Caos)"
+      },
+      "dubiousFriendships": {
+        "label": "Amicizie Dubbie",
+        "name": "Amicizie Dubbie (Caos)"
+      },
+      "paranoid": {
+        "label": "Paranoico",
+        "name": "Paranoico (Caos)"
+      },
+      "battleHardened": {
+        "label": "Temprato dalla Battaglia",
+        "name": "Temprato dalla Battaglia (Legge)"
+      },
+      "resourceful": {
+        "label": "Pieno di Risorse",
+        "name": "Pieno di Risorse (Legge)"
+      },
+      "riddleOfSteel": {
+        "label": "Enigma dell'Acciaio",
+        "name": "Enigma dell'Acciaio (Legge)"
+      },
+      "toughAsNails": {
+        "label": "Coriaceo",
+        "name": "Coriaceo (Legge)"
+      },
+      "willToLive": {
+        "label": "Volontà di Vivere",
+        "name": "Volontà di Vivere (Legge)"
+      }
+    },
+    "headers": {
+      "background": "Origine e Retroterra",
+      "backgrounds": "Retroterra",
+      "base_attributes": "Caratteristiche Base",
+      "coins": "Monete",
+      "consumables": "Consumabili",
+      "demonName": "Nome",
+      "demons": "Demoni",
+      "equipment": "Altro Equipaggiamento",
+      "gifts": "Doni",
+      "itemName": "Oggetto",
+      "itemQuantity": "Quantità",
+      "itemUsageDie": "Dado",
+      "level": "Livello",
+      "Languages": "Lingue",
+      "random": "Genera Personaggio Casualmente",
+      "spellName": "Incantesimo",
+      "spells": "Incantesimi",
+      "spellState": "Stato",
+      "spiritName": "Nome",
+      "spirits": "Spiriti",
+      "statBonuses": "Bonus alle Caratteristiche",
+      "statBonusValues": "Valori di Bonus/Malus alle Caratteristiche",
+      "story": "Storia",
+      "wealth": "Ricchezza",
+      "weaponKind": "Tipo",
+      "weaponName": "Arma",
+      "weapons": "Armi"
+    },
+    "languages": {
+      "alashan": "Alashan",
+      "amaric": "Amaric",
+      "askavan": "Askavan",
+      "chaladim": "Chaladim",
+      "duhuang": "Duhuang",
+      "jurka": "Jurka",
+      "naruan": "Naruan",
+      "pictish": "Pictish",
+      "thyrenian": "Thyrenian",
+      "urgic": "Urgic"
+    },
+    "initiative": {
+      "roll": "Tiro di SAG per l'iniziativa."
+    },
+    "levels": {
+      "names": {
+        "2": "2°",
+        "3": "3°",
+        "4": "4°",
+        "5": "5°",
+        "6": "6°",
+        "7": "7°",
+        "8": "8°",
+        "9": "9°",
+        "10": "10°"
+      }
+    },
+    "messages": {
+      "attackHit": "Colpito.",
+      "attackMiss": "Mancato.",
+      "attributeRollFailed": "%NAME%: prova di %ATTRIBUTE% fallita.",
+      "attributeRollSuccess": "%NAME%: prova di %ATTRIBUTE% riuscita.",
+      "blurbs": {
+        "attacksWith": "attacca con",
+        "calls": "invoca",
+        "callFailure": "Lo spirito sceglie di ignorare l'invocazione!",
+        "castFumble": "L'incantesimo fallisce catastroficamente (tira sulla tabella Velo Strappato).",
+        "callSuccess": "Lo spirito risponde all'invocazione!",
+        "casts": "lancia",
+        "castFailure": "ma l'incantesimo svanisce e fallisce!",
+        "castSuccess": "e il lancio ha successo!",
+        "damageInflicted": "Danno Inflitto",
+        "doomed": "Personaggio Condannato!",
+        "rollsDoom": "Tiro Rovina Per",
+        "rollsUsageDie": "Tiro Dado d'Uso Per",
+        "summons": "evoca",
+        "summonFailure": "Il demone sceglie di ignorare l'evocazione!",
+        "summonFumble": "Il demone è adirato per l'evocazione (tira sulla tabella Vendetta del Demone)!",
+        "summonSuccess": "Il demone risponde all'evocazione!"
+      },
+      "demons": {
+        "summonFumbled": "L'evocazione del demone %NAME% non è riuscita. Tira sulla tabella %TABLE%.",
+        "summonSuccessful": "L'evocazione del demone %NAME% è riuscita.",
+        "unavailable": "L'evocazione del demone %NAME% è fallita - il dado Rovina è esaurito!"
+      },
+      "doom": {
+        "downgraded": "Il dado Rovina di %NAME% è stato ridotto a %DIE%.",
+        "exhausted": "Impossibile tirare la rovina per %NAME% perché il suo dado Rovina è esaurito!",
+        "failExhausted": "%NAME% ha esaurito il suo dado Rovina!",
+        "unchanged": "Il dado Rovina di %NAME% è invariato."
+      },
+      "labels": {
+        "buttons": {
+          "rollDamage": "Tira Danno"
+        },
+        "criticalFailure": "Fallimento Critico!",
+        "criticalHit": "Colpo Critico!",
+        "criticalMiss": "Errore Critico!",
+        "criticalSuccess": "Successo Critico!",
+        "failure": "Fallito.",
+        "hit": "Colpito!",
+        "miss": "Mancato.",
+        "success": "Successo!"
+      },
+      "rests": {
+        "longRest": "I benefici di un riposo lungo sono stati applicati a %NAME%.",
+        "shortRest": "I benefici di un riposo breve sono stati applicati a %NAME%."
+      },
+      "spells": {
+        "castFumbled": "Il lancio dell'incantesimo %NAME% è fallito malamente. Tira sulla tabella %TABLE%!",
+        "castFailed": "Il lancio dell'incantesimo %NAME% è fallito.",
+        "castSuccessful": "Il lancio dell'incantesimo %NAME% è riuscito."
+      },
+      "spirits": {
+        "unavailable": "L'evocazione dello spirito %NAME% è fallita - il dado Rovina è esaurito!",
+        "summonFailed": "L'evocazione dello spirito %NAME% è fallita - la Rovina è ora esaurita.",
+        "summonSuccessful": "La tua evocazione dello spirito %NAME% è riuscita."
+      },
+      "titles": {
+        "attackRoll": "Tiro Attacco",
+        "callSpirit": "Invoca Spirito (Tiro Rovina)",
+        "castSpell": "Lancia Incantesimo (Prova INT)",
+        "damageRoll": "Tiro Danno",
+        "dodgeRoll": "Tiro Schivata",
+        "doomRoll": "Tiro Rovina",
+        "formula": "Tiro",
+        "initiativeRoll": "Tiro Iniziativa",
+        "parryRoll": "Tiro Parata",
+        "perceptionRoll": "Tiro Percezione",
+        "roll": "Risultato",
+        "rolled": "Tirato",
+        "summonDemon": "Evoca Demone (Tiro Rovina)",
+        "usageDieRoll": "Dado d'Uso"
+      },
+      "usageDie": {
+        "downgraded": "Il dado è ridotto a %DIE%.",
+        "exhausted": "Il dado è ora esaurito.",
+        "unchanged": "Il dado è invariato."
+      }
+    },
+    "no": "No",
+    "none": "Nessuno",
+    "origins": {
+      "barbarian": {
+        "backgrounds": {},
+        "name": "Barbaro"
+      },
+      "civilized": {
+        "backgrounds": {},
+        "name": "Civilizzato"
+      },
+      "decadent": {
+        "backgrounds": {},
+        "name": "Decadente"
+      }
+    },
+    "powers": {
+      "balance": {
+        "name": "Equilibrio"
+      },
+      "chaos": {
+        "name": "Caos"
+      },
+      "law": {
+        "name": "Legge"
+      }
+    },
+    "rarities": {
+      "common": "Comune",
+      "exotic": "Esotico",
+      "rare": "Raro",
+      "unique": "Unico"
+    },
+    "rollModal": {
+      "title": "Modale di Tiro!"
+    },
+    "rolls": {
+      "attacks": {
+        "dexterity": {
+          "title": "Attacco con Arma a Distanza"
+        },
+        "strength": {
+          "title": "Attacco con Arma in Mischia"
+        }
+      },
+      "tests": {
+        "charisma": {
+          "title": "Prova Carisma"
+        },
+        "constitution": {
+          "title": "Prova Costituzione"
+        },
+        "dexterity": {
+          "title": "Prova Destrezza"
+        },
+        "intelligence": {
+          "title": "Prova Intelligenza"
+        },
+        "strength": {
+          "title": "Prova Forza"
+        },
+        "wisdom": {
+          "title": "Prova Saggezza"
+        }
+      },
+      "types": {
+        "advantage": "Vantaggio",
+        "disadvantage": "Svantaggio",
+        "standard": "Standard"
+      }
+    },
+    "settings": {
+      "options": {
+        "customOrigins": {
+          "blurb": "Attiva le origini personalizzate dei personaggi. Non attivare questa opzione se hai già personaggi creati, perché romperà le cose!",
+          "title": "Origini dei Personaggi Personalizzate"
+        }
+      }
+    },
+    "spells": {
+      "states": {
+        "available": "Non lanciato",
+        "cast": "Già lanciato",
+        "unavailable": "Non disponibile"
+      },
+      "tableName": "Velo Strappato"
+    },
+    "summoning": {
+      "states": {
+        "unused": "Non usato",
+        "used": "Già usato"
+      }
+    },
+    "tables": {
+      "columns": {
+        "attribute": "Prova Caratteristica",
+        "damage": "Danno",
+        "description": "Descrizione",
+        "name": "Azione"
+      }
+    },
+    "tabs": {
+      "labels": {
+        "background": "Basi",
+        "equipment": "Possedimenti",
+        "front": "Prima Pagina",
+        "magic": "Magia",
+        "saga": "Saga"
+      }
+    },
+    "weapons": {
+      "hands": {
+        "one": "Una",
+        "two": "Due"
+      },
+      "types": {
+        "melee": "Mischia",
+        "ranged": "A distanza",
+        "unarmed": "Disarmato"
+      }
+    },
+    "yes": "Sì"
+  },
+  "TYPES": {
+    "Actor": {
+      "character": "Personaggio",
+      "creature": "Creatura"
+    },
+    "Item": {
+      "consumable": "Consumabile",
+      "creature_action": "Azione Creatura",
+      "demon": "Demone",
+      "equipment": "Equipaggiamento",
+      "gift": "Dono",
+      "origin": "Origine",
+      "spell": "Incantesimo",
+      "spirit": "Spirito",
+      "weapon": "Arma"
+    }
+  }
+}
