@@ -1,4 +1,16 @@
-I forked this project to fix a few bugs, work on a more visually appealing character sheet and update things for new versions of foundry (v14 and future versions).
+## The Black Sword Hack - Unofficial
+
+This repository contains an unofficial implemementation of The Black Sword Hack for the FoundryVTT.
+
+## Foreword
+
+This work is totally free to use and comes with a very liberal license.
+
+## Fork and Original Work
+
+The [**original module**](https://github.com/free-beer/black-sword-hack) this repository is based on has been discontinued at the end of 2025.
+
+[**I forked it here**](https://github.com/jeffhawke/black-sword-hack-mod) to fix a few bugs, work on a more visually appealing character sheet and update things for new versions of foundry (v14 and future versions).
 
 I implemented a few "quality of life" fixes and changes on things that made using the original system a little annoying.
 
@@ -10,39 +22,18 @@ If you're interested in changing it further, you're free to do so. If you're int
 
 ## INSTALLATION
 
-In foundryvtt, go to Game System section and click on "Install System"
+In FoundryVTT, go to Game System section and click on "Install System"
 
 In the popup window, once the list of available packages is fully loaded, use the following link in the "Manifest URL" line at the end and click "Install":
 
 https://raw.githubusercontent.com/jeffhawke/black-sword-hack-mod/master/system.json
 
-
 ## FAQ
 
 1. Why not using one of the other forks? Why making one of your own?
-   
-   Because almost no other existing fork was making any meaningful changes at that time, they just forked the code and let it sit there. 
+
+   Because almost no other existing fork was making any meaningful changes at that time, they just forked the code and let it sit there.
 
 2. There are words in english in the other translations, is it normal?
 
-   Unfortunately I don't speak Russian, Ukranian or (for the most part) Spanish. That means that their language files have been left behind when I updated English and French. 
-   There is not much I can do at the moment but I welcome any contribution if you wish to make corrections.
-
-# Original Readme below
-
-## DISCONTINUED
-
-As of the end of December, 2025 this repository is no longer supported. There
-will be no new releases and no requests for bug fixes or enchancements will
-be handled. I'm leaving the repository up and available in case someone else
-wishes to continue to provide it but, given Foundry's propensity for making
-breaking changes between releases, this will quickly become non-viable.
-
-## The Black Sword Hack - Unofficial
-
-This repository contains an unofficial implemementation of The Black Sword Hack
-for the FoundryVTT.
-
-## Foreword
-
-This work is totally free to use and comes with a very liberal license.
+   Unfortunately I don't speak Russian, Ukranian or (for the most part) Spanish. That means that their language files have been left behind when I updated English and French. There is not much I can do at the moment but I welcome any contribution if you wish to make corrections.
