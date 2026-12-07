@@ -253,8 +253,8 @@
       }
     },
     "blurbs": {
-      "base_attributes": "I valori sottostanti sono i valori base delle tue caratteristiche. Saranno modificati dai tuoi retroterra per generare i tuoi valori effettivi. Le modifiche ai valori delle caratteristiche e ai retroterra qui aggiorneranno i tuoi valori effettivi.",
-      "critical_failure": "Tira immediatamente il tuo dado Rovina!",
+      "base_attributes": "I valori sottostanti sono i valori base delle tue caratteristiche. Saranno modificati dai tuoi percorsi per generare i tuoi valori effettivi. Le modifiche ai valori delle caratteristiche e ai percorsi qui aggiorneranno i tuoi valori effettivi.",
+      "critical_failure": "Tira immediatamente il tuo dado Fato!",
       "defend_fumble": "La tua armatura non ti protegge dal danno di questo attacco!",
       "random_generation": "Cliccando sul pulsante sottostante genererai casualmente tutti i dettagli del tuo personaggio secondo le regole predefinite del sistema. Nota che questo sovrascriverà le impostazioni attuali del personaggio - sei stato avvertito!",
       "stories": "Le storie determinano il tuo livello. Più storie hai sopravvissuto, più alto sarà il tuo livello. L'elenco sottostante registra le storie a cui hai preso parte e il livello che ti conferiscono. Ricorda di scegliere anche i tuoi doni e i bonus alle caratteristiche quando raggiungi il livello adeguato."
@@ -286,14 +286,14 @@
     "data": {
       "descriptions": {
         "armedDamage": "danno",
-        "doom": "rovina",
+        "doom": "fato",
         "unarmedDamage": "danno",
-        "usageDie": "dado d'uso"
+        "usageDie": "dado utilizzo"
       }
     },
     "dialogs": {
       "titles": {
-        "background": "Retroterra"
+        "background": "Percorso"
       }
     },
     "dice": {
@@ -323,7 +323,7 @@
     },
     "doom": {
       "die": {
-        "upgraded": "Dado Rovina Migliorato a 1d8"
+        "upgraded": "Dado Fato Migliorato a 1d8"
       }
     },
     "errors": {
@@ -338,7 +338,7 @@
       },
       "items": {
         "notFound": "Impossibile trovare l'oggetto specificato.",
-        "unavailable": "Impossibile reimpostare il dado d'uso dell'oggetto perché la quantità attuale è zero.",
+        "unavailable": "Impossibile reimpostare il dado utilizzo dell'oggetto perché la quantità attuale è zero.",
         "owned": {
           "notFound": "Impossibile trovare l'oggetto e/o il suo proprietario."
         }
@@ -352,8 +352,8 @@
         "notFound": "Impossibile trovare l'incantesimo specificato."
       },
       "usageDie": {
-        "exhausted": "Impossibile effettuare il tiro del dado d'uso perché il dado è attualmente esaurito.",
-        "notFound": "Impossibile trovare i dettagli del dado d'uso dell'oggetto."
+        "exhausted": "Impossibile effettuare il tiro del dado utilizzo perché il dado è attualmente esaurito.",
+        "notFound": "Impossibile trovare i dettagli del dado utilizzo dell'oggetto."
       },
       "weapons": {
         "notFound": "Impossibile trovare l'arma specificata.",
@@ -368,8 +368,8 @@
         "armourType": "Tipo di Armatura",
         "attribute": "Caratteristica",
         "attributeBonus": "Bonus di Caratteristica",
-        "backgroundFreeform": "Retroterra (Qualsiasi Origine)",
-        "backgroundFromOrigin": "Retroterra (Dall'Origine)",
+        "backgroundFreeform": "Percorso (Qualsiasi Origine)",
+        "backgroundFromOrigin": "Percorso (Dall'Origine)",
         "bonusPenalty": "Bonus/Penalità",
         "birth": "Nato...",
         "coins": "Monete",
@@ -378,10 +378,10 @@
         "damageUnarmed": "Danno Disarmato",
         "description": "Descrizione",
         "disadvantage": "Svantaggio",
-        "doomDie": "Rovina",
-        "doomDieUpgrade": "Miglioramento del Dado Rovina",
+        "doomDie": "Fato",
+        "doomDieUpgrade": "Miglioramento del Dado Fato",
         "equipmentNotes": "Note sull'equipaggiamento",
-        "firstBackground": "Retroterra 1",
+        "firstBackground": "Percorso 1",
         "gift": "Dono",
         "hands": "Mani",
         "hitPoints": "PF",
@@ -402,18 +402,18 @@
         "requiredForNextLevel": "Richiesto per il prossimo livello",
         "resistances": "Resistenze",
         "rollType": "Tipo di Tiro",
-        "secondBackground": "Retroterra 2",
+        "secondBackground": "Percorso 2",
         "shield": "Scudo?",
         "standardRoll": "Standard",
         "stories": "Storie",
         "storyForLevel": "Storia per il livello",
-        "thirdBackground": "Retroterra 3",
+        "thirdBackground": "Percorso 3",
         "title": "Titolo",
         "threat": "Livello di Minaccia",
         "type": "Tipo",
         "unique": "Unico",
-        "usageDie": "Dado d'Uso",
-        "usageDieMax": "Dado d'Uso Massimo",
+        "usageDie": "Dado utilizzo",
+        "usageDieMax": "Dado utilizzo massimo",
         "value": "Valore",
         "vulnerabilities": "Vulnerabilità",
         "whatHappened": "Cosa è successo dall'ultima volta"
@@ -449,7 +449,7 @@
         "resetAllDemons": "Reimposta lo stato per l'invocazione demoniaca.",
         "resetAllSpells": "Reimposta lo stato di tutti gli incantesimi.",
         "resetAllSpirits": "Reimposta lo stato per l'invocazione spirituale.",
-        "resetConsumable": "Reimposta il dado d'uso (richiede quantità disponibile).",
+        "resetConsumable": "Reimposta il dado utilizzo (richiede quantità disponibile).",
         "resetSpell": "Reimposta lo stato di questo incantesimo.",
         "rollAttack": "Tira l'attacco per l'arma.",
         "rollAttributeTest": "Tira una prova di caratteristica.",
@@ -528,8 +528,8 @@
       }
     },
     "headers": {
-      "background": "Origine e Retroterra",
-      "backgrounds": "Retroterra",
+      "background": "Origine e Percorso",
+      "backgrounds": "Percorsi",
       "base_attributes": "Caratteristiche Base",
       "coins": "Monete",
       "consumables": "Consumabili",
@@ -600,8 +600,8 @@
         "castSuccess": "e il lancio ha successo!",
         "damageInflicted": "Danno Inflitto",
         "doomed": "Personaggio Condannato!",
-        "rollsDoom": "Tiro Rovina Per",
-        "rollsUsageDie": "Tiro Dado d'Uso Per",
+        "rollsDoom": "Tiro Fato Per",
+        "rollsUsageDie": "Tiro Dado utilizzo Per",
         "summons": "evoca",
         "summonFailure": "Il demone sceglie di ignorare l'evocazione!",
         "summonFumble": "Il demone è adirato per l'evocazione (tira sulla tabella Vendetta del Demone)!",
@@ -610,13 +610,13 @@
       "demons": {
         "summonFumbled": "L'evocazione del demone %NAME% non è riuscita. Tira sulla tabella %TABLE%.",
         "summonSuccessful": "L'evocazione del demone %NAME% è riuscita.",
-        "unavailable": "L'evocazione del demone %NAME% è fallita - il dado Rovina è esaurito!"
+        "unavailable": "L'evocazione del demone %NAME% è fallita - il dado Fato è esaurito!"
       },
       "doom": {
-        "downgraded": "Il dado Rovina di %NAME% è stato ridotto a %DIE%.",
-        "exhausted": "Impossibile tirare la rovina per %NAME% perché il suo dado Rovina è esaurito!",
-        "failExhausted": "%NAME% ha esaurito il suo dado Rovina!",
-        "unchanged": "Il dado Rovina di %NAME% è invariato."
+        "downgraded": "Il dado Fato di %NAME% è stato ridotto a %DIE%.",
+        "exhausted": "Impossibile tirare il fato per %NAME% perché il suo dado Fato è esaurito!",
+        "failExhausted": "%NAME% ha esaurito il suo dado Fato!",
+        "unchanged": "Il dado Fato di %NAME% è invariato."
       },
       "labels": {
         "buttons": {
@@ -641,25 +641,25 @@
         "castSuccessful": "Il lancio dell'incantesimo %NAME% è riuscito."
       },
       "spirits": {
-        "unavailable": "L'evocazione dello spirito %NAME% è fallita - il dado Rovina è esaurito!",
-        "summonFailed": "L'evocazione dello spirito %NAME% è fallita - la Rovina è ora esaurita.",
+        "unavailable": "L'evocazione dello spirito %NAME% è fallita - il dado Fato è esaurito!",
+        "summonFailed": "L'evocazione dello spirito %NAME% è fallita - il dado Fato è ora esaurito.",
         "summonSuccessful": "La tua evocazione dello spirito %NAME% è riuscita."
       },
       "titles": {
         "attackRoll": "Tiro Attacco",
-        "callSpirit": "Invoca Spirito (Tiro Rovina)",
+        "callSpirit": "Invoca Spirito (Tiro Fato)",
         "castSpell": "Lancia Incantesimo (Prova INT)",
         "damageRoll": "Tiro Danno",
         "dodgeRoll": "Tiro Schivata",
-        "doomRoll": "Tiro Rovina",
+        "doomRoll": "Tiro Fato",
         "formula": "Tiro",
         "initiativeRoll": "Tiro Iniziativa",
         "parryRoll": "Tiro Parata",
         "perceptionRoll": "Tiro Percezione",
         "roll": "Risultato",
         "rolled": "Tirato",
-        "summonDemon": "Evoca Demone (Tiro Rovina)",
-        "usageDieRoll": "Dado d'Uso"
+        "summonDemon": "Evoca Demone (Tiro Fato)",
+        "usageDieRoll": "Dado utilizzo"
       },
       "usageDie": {
         "downgraded": "Il dado è ridotto a %DIE%.",

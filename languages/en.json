@@ -642,7 +642,7 @@
       },
       "spirits": {
         "unavailable": "Summoning of the %NAME% spirit failed - Doom die is exhausted!",
-        "summonFailed": "Summoning of the %NAME% spirit failed - Doom is now exhausted.",
+        "summonFailed": "Summoning of the %NAME% spirit failed - Doom die is now exhausted.",
         "summonSuccessful": "Your summoning of the %NAME% spirit was successful."
       },
       "titles": {

@@ -643,7 +643,7 @@
       },
       "spirits": {
         "unavailable": "La llamada al espíritu %NAME% falló - ¡El dado de Perdición está agotado!",
-        "summonFailed": "La llamada al espíritu %NAME% falló - Se ha agotado la Perdición.",
+        "summonFailed": "La llamada al espíritu %NAME% falló - el dado de Perdición está ahora agotado.",
         "summonSuccessful": "Tu llamada al espíritu %NAME% fue un éxito."
       },
       "titles": {
