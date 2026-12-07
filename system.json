@@ -10,7 +10,7 @@
       "ko-fi": "peterwood"
     }
   ],
-  "version": "1.5.3",
+  "version": "1.5.4",
   "compatibility": {
     "minimum": 14,
     "verified": "14.371"
@@ -45,5 +45,5 @@
     "requires": []
   },
   "manifest": "https://raw.githubusercontent.com/jeffhawke/black-sword-hack-mod/master/system.json",
-  "download": "https://github.com/jeffhawke/black-sword-hack-mod/archive/refs/tags/v1.5.3.zip"
+  "download": "https://github.com/jeffhawke/black-sword-hack-mod/archive/refs/tags/v1.5.4.zip"
 }
