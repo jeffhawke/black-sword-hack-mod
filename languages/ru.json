@@ -9,158 +9,158 @@
     "attributes": {
       "constitution": {
         "long": "Телосложение",
-        "short": "CON"
+        "short": "ТЕЛ"
       },
       "charisma": {
         "long": "Харизма",
-        "short": "CHA"
+        "short": "ХАР"
       },
       "dexterity": {
         "long": "Ловкость",
-        "short": "DEX"
+        "short": "ЛОВ"
       },
       "intelligence": {
         "long": "Интеллект",
-        "short": "INT"
+        "short": "ИНТ"
       },
       "strength": {
         "long": "Сила",
-        "short": "STR"
+        "short": "СИЛ"
       },
       "wisdom": {
         "long": "Мудрость",
-        "short": "WIS"
+        "short": "МДР"
       }
     },
     "backgrounds": {
       "assassin": {
         "name": "Ассасин (Декадент, уникальный)",
-        "description": "<p>Your first attack against an unaware target is an automatic hit that deals 2d6 + your level points of damage.</p>",
+        "description": "<p>Ваша первая атака по застигнутой врасплох цели попадает автоматически и наносит 2d6 + ваш уровень урона.</p>",
         "label": "Ассасин"
       },
       "berserker": {
         "name": "Берсерк (Варвар, уникальный)",
-        "description": "<p>When you go berserk add a d6 to the damage you deal. Damage you receive is divided by 2. Your rage stops when you roll a 1 on the d6. You need a <strong>long rest</strong> to be able to go berserk again.</p>",
+        "description": "<p>Впадая в ярость, добавляйте d6 к наносимому урону. Получаемый вами урон делится пополам. Ярость заканчивается, когда на d6 выпадает 1. Чтобы снова впасть в ярость, нужен <strong>длительный отдых</strong>.</p>",
         "label": "Берсерк"
       },
       "bodyguard": {
         "name": "Телохранитель (Цивилизованный)",
-        "description": "<p>If you use an action to protect a Close character during your turn, you absorb any damage from attacks against them, but you divide it by two (rounding up).</p>",
+        "description": "<p>Если вы тратите действие, чтобы защитить персонажа на <strong>Ближней</strong> дистанции, вы принимаете на себя урон от атак по нему, но делите его пополам (с округлением вверх).</p>",
         "label": "Телохранитель"
       },
       "bookworm": {
         "name": "Книжный червь (Цивилизованный)",
-        "description": "<p>You can substitute any attribute test with an <strong>INT</strong> test (explain how and why your knowledge helps you). Replenishes after a <strong>long rest</strong>.</p>",
+        "description": "<p>Вы можете заменить любую проверку характеристики проверкой <strong>ИНТ</strong> (объясните, как и почему ваши знания помогают). Восстанавливается после <strong>длительного отдыха</strong>.</p>",
         "label": "Книжный червь"
       },
       "changeling": {
         "name": "Подменыш (Декадент)",
-        "description": "<p>You were abducted as a baby and raised by very different folk. Choose two faerie ties.</p>",
+        "description": "<p>В младенчестве вас похитили и вырастили совсем другие существа. Выберите две фейские связи.</p>",
         "label": "Подменыш"
       },
       "chieftain": {
         "name": "Вождь (Варвар)",
-        "description": "<p>You can use Strength instead of Charisma when trying to intimidate someone.</p>",
+        "description": "<p>Вы можете использовать Силу вместо Харизмы, когда пытаетесь кого-то запугать.</p>",
         "label": "Вождь"
       },
       "diplomat": {
         "name": "Дипломат (Цивилизованный)",
-        "description": "<p>You know two additional languages and can make yourself understood by anyone willing to do so. If all you do is talk you can act first at the beginning of any combat Turn.</p>",
+        "description": "<p>Вы знаете два дополнительных языка и можете объясниться с любым, кто готов вас слушать. Если вы только говорите, вы можете действовать первым в начале любого раунда боя.</p>",
         "label": "Дипломат"
       },
       "forbidden_knowledge": {
         "name": "Запретное знание (Декадент)",
-        "description": "<p>You start the game with 4 randomly selected spells.</p>",
+        "description": "<p>Вы начинаете игру с 4 случайно выбранными заклинаниями.</p>",
         "label": "Запретное знание"
       },
       "herbalist": {
         "name": "Травник (Варвар)",
-        "description": "<p>You can create d6 doses of healing balms (restores d6 HP + level each), hallucinogenic drugs or poisons (d6 damage per dose). You need a <strong>long rest</strong> in a natural environment to replenish it.</p>",
+        "description": "<p>Вы можете приготовить d6 доз лечебных бальзамов (каждая восстанавливает d6 ХП + ваш уровень), галлюциногенных наркотиков или ядов (d6 урона за дозу). Для пополнения нужен <strong>длительный отдых</strong> на природе.</p>",
         "label": "Травник"
       },
       "hunter": {
         "name": "Охотник (Варвар)",
-        "description": "<p>In combat your first arrow always hits, add your level to the damage.</p>",
+        "description": "<p>В бою ваша первая стрела всегда попадает; добавьте ваш уровень к урону.</p>",
         "label": "Охотник"
       },
       "inventor": {
         "name": "Изобретатель (Цивилизованный, уникальный)",
-        "description": "<p>You know how to build 2 scientific marvels.</p>",
+        "description": "<p>Вы умеете строить 2 научных чуда.</p>",
         "label": "Изобретатель"
       },
       "legionnaire": {
         "name": "Легионер (Цивилизованный)",
-        "description": "<p>You are used to fighting in groups. Three times per session, a <strong>Nearby</strong> ally can re-roll a failed dodge, parry or attack roll.</p>",
+        "description": "<p>Вы привыкли сражаться в строю. Три раза за сессию союзник на <strong>Ближней</strong> дистанции может перебросить проваленную проверку уклонения, парирования или атаки.</p>",
         "label": "Легионер"
       },
       "pit_fighter": {
         "name": "Пит-файтер (Декадент)",
-        "description": "<p>Your unarmed damage is equal to your armed damage.</p>",
+        "description": "<p>Ваш урон без оружия равен урону с оружием.</p>",
         "label": "Пит-файтер"
       },
       "raider": {
         "name": "Рейдер (Варвар)",
-        "description": "<p>When you get a critical success on an Attack roll you inflict damage equal to your Strength score (no need to roll the damage).</p>",
+        "description": "<p>При критическом успехе в броске атаки вы наносите урон, равный значению вашей Силы (бросок урона не требуется).</p>",
         "label": "Рейдер"
       },
       "scout": {
         "name": "Разведчик (Варвар)",
-        "description": "<p>You get Advantage on your initiative rolls.</p>",
+        "description": "<p>Вы получаете Преимущество на броски инициативы.</p>",
         "label": "Разведчик"
       },
       "shaman": {
         "name": "Шаман (Варвар)",
-        "description": "<p>You have made a pact with two spirits.</p>",
+        "description": "<p>Вы заключили договор с двумя духами.</p>",
         "label": "Шаман"
       },
       "snake_blood": {
         "name": "Змеиная кровь (Декадент)",
-        "description": "<p>You're immune to poisons and venom.</p>",
+        "description": "<p>Вы невосприимчивы к ядам и токсинам.</p>",
         "label": "Змеиная кровь"
       },
       "sophist": {
         "name": "Софист (Цивилизованный)",
-        "description": "<p>You can make someone believe a blatant lie if you succeed at a <strong>CHA</strong> test. The 'effect' lasts one hour.</p>",
+        "description": "<p>Вы можете заставить кого-то поверить в наглую ложь, если пройдёте проверку <strong>ХАР</strong>. «Эффект» длится час.</p>",
         "label": "Софист"
       },
       "storyteller": {
         "name": "Рассказчик (Варвар)",
-        "description": "<p>You always know d4 interesting things about objects, places or people (one roll per session). While you tell a story, your audience doesn't notice what happens <strong>Nearby</strong>.</p>",
+        "description": "<p>Вы всегда знаете d4 интересных фактов о предметах, местах или людях (один бросок за сессию). Пока вы рассказываете историю, слушатели не замечают, что происходит <strong>рядом</strong>.</p>",
         "label": "Рассказчик"
       },
       "street_urchin": {
         "name": "Street Urchin (Цивилизованный)",
-        "description": "<p>Get <strong>Advantage</strong> on actions involving stealth, pick-pocketing, eavesdropping and streetwise.</p>",
-        "label": "Street Urchin"
+        "description": "<p>Получайте <strong>Преимущество</strong> на действия, связанные со скрытностью, карманничеством, подслушиванием и знанием улиц.</p>",
+        "label": "Уличный оборванец"
       },
       "surgeon": {
         "name": "Хирург (Цивилизованный)",
-        "description": "<p>Make an <strong>INT</strong> test when taking care of someone who has fallen to 0 HP. They roll a d4 on the Helpless table instead of a d6 if you succeed.</p>",
+        "description": "<p>Совершите проверку <strong>ИНТ</strong>, когда ухаживаете за тем, кто упал до 0 ХП. При успехе он бросает d4 по таблице «Беспомощен» вместо d6.</p>",
         "label": "Хирург"
       },
       "survivor": {
         "name": "Выживший (Варвар)",
-        "description": "<p>It takes you 1d6 minutes to find something that can be used as a knife or club.</p>",
+        "description": "<p>У вас уходит 1d6 минут, чтобы найти что-то, чем можно пользоваться как ножом или дубиной.</p>",
         "label": "Выживший"
       },
       "swordmaster": {
         "name": "Мастер меча (Цивилизованный)",
-        "description": "<p>You can use <strong>DEX</strong> instead of <strong>STR</strong> when making a melee attack with one-handed bladed weapons.</p>",
+        "description": "<p>Вы можете использовать <strong>ЛОВ</strong> вместо <strong>СИЛ</strong>, совершая ближнюю атаку одноручным клинковым оружием.</p>",
         "label": "Мастер меча"
       },
       "vicious": {
         "name": "Беспощадный (Декадент)",
-        "description": "<p>Your damage die is now d8 (d6 unarmed).</p>",
+        "description": "<p>Ваш кубик урона теперь d8 (d6 без оружия).</p>",
         "label": "Беспощадный"
       },
       "warlock": {
         "name": "Чернокнижник (Декадент)",
-        "description": "<p>You have a pact with two demons.</p>",
+        "description": "<p>Вы заключили договор с двумя демонами.</p>",
         "label": "Чернокнижник"
       },
       "wildling": {
         "name": "Одичалый (Варвар)",
-        "description": "<p>You can take a <strong>long rest</strong> anywhere.</p>",
+        "description": "<p>Вы можете совершить <strong>длительный отдых</strong> в любом месте.</p>",
         "label": "Одичалый"
       }
     },
@@ -267,8 +267,8 @@
     },
     "controls": {
       "titles": {
-        "longRest": "Короткий отдых",
-        "shortRest": "Длительный отдых"
+        "longRest": "Длительный отдых",
+        "shortRest": "Короткий отдых"
       }
     },
     "creatures": {
@@ -315,7 +315,8 @@
     },
     "errors": {
       "actors": {
-        "notFound": "Не удалось найти требуемого персонажа."
+        "notFound": "Не удалось найти требуемого персонажа.",
+        "notOwned": "Нельзя бросать кубик за персонажа, которым вы не владеете."
       },
       "attributes": {
         "invalid": "Параметр характеристики персонажа не найдена. Это ошибка!",
@@ -392,7 +393,17 @@
         "type": "Тип",
         "unique": "Уникальный",
         "usageDie": "Кубик Использования",
-        "vulnerabilities": "Уязвимости"
+        "vulnerabilities": "Уязвимости",
+        "equipmentNotes": "Заметки о снаряжении",
+        "languageNotes": "Заметки о языках",
+        "nextLevel": "Следующий уровень",
+        "numberOfSessions": "Количество сессий",
+        "opponentLevel": "Уровень противника",
+        "requiredForNextLevel": "Требуется для следующего уровня",
+        "storyForLevel": "История для уровня",
+        "usageDieMax": "Максимальный кубик расхода",
+        "value": "Стоимость",
+        "whatHappened": "Что произошло с прошлого раза"
       },
       "titles": {
         "calculatedAttribute": "Обратитесь к вкладке «Основное», чтобы изменить свои атрибуты.",
@@ -436,68 +447,70 @@
         "rollDie": "Бросить кубик.",
         "success": "Успех!",
         "summonDemon": "Призвать этого демона.",
-        "summonSpirit": "Призвать этого духа."
+        "summonSpirit": "Призвать этого духа.",
+        "rollArmedDamage": "Бросок кубика урона оружием.",
+        "rollUnarmedDamage": "Бросок кубика урона без оружия."
       }
     },
     "gifts": {
       "fortressOfTheMind": {
-        "label": "",
+        "label": "Крепость Разума",
         "name": "Крепость Разума (Баланс)"
       },
       "meditation": {
-        "label": "",
+        "label": "Медитация",
         "name": "Медитация (Баланс)"
       },
       "secondWind": {
-        "label": "",
+        "label": "Второе дыхание",
         "name": "Второе дыхание (Баланс)"
       },
       "spiritAlliance": {
-        "label": "",
+        "label": "Альянс Духов",
         "name": "Альянс Духов (Баланс)"
       },
       "survivorsLuck": {
-        "label": "",
+        "label": "Удача выжившего",
         "name": "Удача выжившего (Баланс)"
       },
       "armorOfScars": {
-        "label": "",
+        "label": "Броня шрамов",
         "name": "Броня шрамов (Chaos)"
       },
       "bloodlust": {
-        "label": "",
+        "label": "Жажда крови",
         "name": "Жажда крови (Хаос)"
       },
       "darkRevelation": {
-        "label": "",
+        "label": "Темное откровение",
         "name": "Темное откровение (Хаос)"
       },
       "dubiousFriendships": {
-        "label": "",
+        "label": "Сомнительная дружба",
         "name": "Сомнительная дружба (Хаос)"
       },
       "paranoid": {
-        "label": "",
+        "label": "Параноик",
         "name": "Параноик (Хаос)"
       },
       "battleHardened": {
-        "label": "",
+        "label": "Закаленный в боях",
         "name": "Закаленный в боях (Закон)"
       },
       "resourceful": {
-        "label": "",
+        "label": "Находчивость",
         "name": "Находчивость (Закон)"
       },
       "riddleOfSteel": {
-        "label": "",
+        "label": "Загадка стали",
         "name": "Загадка стали (Закон)"
       },
       "toughAsNails": {
-        "label": "",
+        "label": "Крепкий как камень",
         "name": "Крепкий как камень (Закон)"
       },
       "willToLive": {
-        "label": "",
+        "label": "Желание жить",
         "name": "Желание жить (Закон)"
       }
     },
@@ -522,11 +535,25 @@
       "spiritName": "Имя",
       "spirits": "Духи",
       "statBonuses": "Бонусы к состоянию",
+      "statBonusValues": "Значения бонусов/штрафов",
       "story": "История",
       "wealth": "Богатство",
       "weaponKind": "Тип",
       "weaponName": "Оружие",
-      "weapons": "Оружие"
+      "weapons": "Оружие",
+      "Languages": "Языки"
+    },
+    "languages": {
+      "alashan": "Алашан",
+      "amaric": "Амарик",
+      "askavan": "Аскаван",
+      "chaladim": "Чаладим",
+      "duhuang": "Духуан",
+      "jurka": "Джурка",
+      "naruan": "Наруан",
+      "pictish": "Пиктский",
+      "thyrenian": "Тиренийский",
+      "urgic": "Ургийский"
     },
     "initiative": {
       "roll": "Проверка Мудрости для инициативы."
@@ -618,7 +645,8 @@
         "perceptionRoll": "Бросок восприятия",
         "roll": "Результат",
         "summonDemon": "Вызов Демона (Бросок Рока)",
-        "usageDieRoll": "Кубик Использования"
+        "usageDieRoll": "Кубик Использования",
+        "rolled": "Бросок"
       },
       "usageDie": {
         "downgraded": "Кубик понижен до %DIE%.",
@@ -684,6 +712,14 @@
         "advantage": "Преимущество",
         "disadvantage": "Осложнение",
         "standard": "Стандартная"
+      },
+      "attacks": {
+        "dexterity": {
+          "title": "Дальняя атака оружием"
+        },
+        "strength": {
+          "title": "Ближняя атака оружием"
+        }
       }
     },
     "settings": {
@@ -736,6 +772,36 @@
         "unarmed": "Безоружный"
       }
     },
-    "yes": "Да"
+    "yes": "Да",
+    "diceModifiers": {
+      "bonus": {
+        "strong": "Сильный бонус (-2)",
+        "stronger": "Очень сильный бонус (-3)",
+        "weak": "Слабый бонус (-1)"
+      },
+      "malus": {
+        "strong": "Сильный штраф (+2)",
+        "stronger": "Очень сильный штраф (+3)",
+        "weak": "Слабый штраф (+1)"
+      },
+      "neutral": "Без модификатора (0)"
+    }
+  },
+  "TYPES": {
+    "Actor": {
+      "character": "Персонаж игрока",
+      "creature": "Существо"
+    },
+    "Item": {
+      "consumable": "Расходуемый предмет",
+      "creature_action": "Действие существа",
+      "demon": "Демон",
+      "equipment": "Снаряжение",
+      "gift": "Дар",
+      "origin": "Происхождение",
+      "spell": "Заклинание",
+      "spirit": "Дух",
+      "weapon": "Оружие"
+    }
   }
 }

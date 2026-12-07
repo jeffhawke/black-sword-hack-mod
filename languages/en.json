@@ -467,63 +467,63 @@
     },
     "gifts": {
       "fortressOfTheMind": {
-        "label": "",
+        "label": "Fortress Of The Mind",
         "name": "Fortress Of The Mind (Balance)"
       },
       "meditation": {
-        "label": "",
+        "label": "Meditation",
         "name": "Meditation (Balance)"
       },
       "secondWind": {
-        "label": "",
+        "label": "Second Wind",
         "name": "Second Wind (Balance)"
       },
       "spiritAlliance": {
-        "label": "",
+        "label": "Spirit Alliance",
         "name": "Spirit Alliance (Balance)"
       },
       "survivorsLuck": {
-        "label": "",
+        "label": "Survivors Luck",
         "name": "Survivors Luck (Balance)"
       },
       "armorOfScars": {
-        "label": "",
+        "label": "Armor Of Scars",
         "name": "Armor Of Scars (Chaos)"
       },
       "bloodlust": {
-        "label": "",
+        "label": "Bloodlust",
         "name": "Bloodlust (Chaos)"
       },
       "darkRevelation": {
-        "label": "",
+        "label": "Dark Revelation",
         "name": "Dark Revelation (Chaos)"
       },
       "dubiousFriendships": {
-        "label": "",
+        "label": "Dubious Friendships",
         "name": "Dubious Friendships (Chaos)"
       },
       "paranoid": {
-        "label": "",
+        "label": "Paranoid",
         "name": "Paranoid (Chaos)"
       },
       "battleHardened": {
-        "label": "",
+        "label": "Battle Hardened",
         "name": "Battle Hardened (Law)"
       },
       "resourceful": {
-        "label": "",
-        "name": "ResourceFul (Law)"
+        "label": "Resourceful",
+        "name": "Resourceful (Law)"
       },
       "riddleOfSteel": {
-        "label": "",
+        "label": "Riddle Of Steel",
         "name": "Riddle Of Steel (Law)"
       },
       "toughAsNails": {
-        "label": "",
+        "label": "Tough As Nails",
         "name": "Tough As Nails (Law)"
       },
       "willToLive": {
-        "label": "",
+        "label": "Will To Live",
         "name": "Will To Live (Law)"
       }
     },
@@ -555,6 +555,18 @@
       "weaponKind": "Type",
       "weaponName": "Weapon",
       "weapons": "Weapons"
+    },
+    "languages": {
+      "alashan": "Alashan",
+      "amaric": "Amaric",
+      "askavan": "Askavan",
+      "chaladim": "Chaladim",
+      "duhuang": "Duhuang",
+      "jurka": "Jurka",
+      "naruan": "Naruan",
+      "pictish": "Pictish",
+      "thyrenian": "Thyrenian",
+      "urgic": "Urgic"
     },
     "initiative": {
       "roll": "Testing WIS for initiative."
@@ -777,5 +789,22 @@
       }
     },
     "yes": "Yes"
+  },
+  "TYPES": {
+    "Actor": {
+      "character": "Character",
+      "creature": "Creature"
+    },
+    "Item": {
+      "consumable": "Consumable",
+      "creature_action": "Creature Action",
+      "demon": "Demon",
+      "equipment": "Equipment",
+      "gift": "Gift",
+      "origin": "Origin",
+      "spell": "Spell",
+      "spirit": "Spirit",
+      "weapon": "Weapon"
+    }
   }
 }

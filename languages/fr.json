@@ -52,132 +52,132 @@
     "backgrounds": {
       "assassin": {
         "name": "Assassin (Décadent, Unique)",
-        "description": "<p>Your first attack against an unaware target is an automatic hit that deals 2d6 + your level points of damage.</p>",
+        "description": "<p>Votre première attaque contre une cible qui ne vous a pas repéré touche automatiquement et inflige 2d6 + votre niveau points de dégâts.</p>",
         "label": "Assassin"
       },
       "berserker": {
         "name": "Berserker (Barbare, Unique)",
-        "description": "<p>When you go berserk add a d6 to the damage you deal. Damage you receive is divided by 2. Your rage stops when you roll a 1 on the d6. You need a <strong>long rest</strong> to be able to go berserk again.</p>",
+        "description": "<p>Lorsque vous entrez en rage, ajoutez un d6 aux dégâts que vous infligez. Les dégâts que vous subissez sont divisés par 2. Votre rage s'arrête lorsque vous obtenez un 1 sur le d6. Vous avez besoin d'un <strong>repos long</strong> pour pouvoir entrer à nouveau en rage.</p>",
         "label": "Berserker"
       },
       "bodyguard": {
         "name": "Garde du corps (Civilisé)",
-        "description": "<p>If you use an action to protect a Close character during your turn, you absorb any damage from attacks against them, but you divide it by two (rounding up).</p>",
+        "description": "<p>Si vous utilisez une action pour protéger un personnage Proche pendant votre tour, vous absorbez les dégâts des attaques dirigées contre lui, mais vous les divisez par deux (en arrondissant au supérieur).</p>",
         "label": "Garde du corps"
       },
       "bookworm": {
         "name": "Rat de bibliothèque (Civilisé)",
-        "description": "<p>You can substitute any attribute test with an <strong>INT</strong> test (explain how and why your knowledge helps you). Replenishes after a <strong>long rest</strong>.</p>",
+        "description": "<p>Vous pouvez remplacer n'importe quel test d'attribut par un test d'<strong>INT</strong> (expliquez comment et pourquoi vos connaissances vous aident). Se recharge après un <strong>repos long</strong>.</p>",
         "label": "Rat de bibliothèque"
       },
       "changeling": {
         "name": "Changelin (Décadent)",
-        "description": "<p>You were abducted as a baby and raised by very different folk. Choose two faerie ties.</p>",
+        "description": "<p>Vous avez été enlevé bébé et élevé par des gens très différents. Choisissez deux liens féeriques.</p>",
         "label": "Changelin"
       },
       "chieftain": {
         "name": "Chef de tribu (Barbare)",
-        "description": "<p>You can use Strength instead of Charisma when trying to intimidate someone.</p>",
+        "description": "<p>Vous pouvez utiliser la Force au lieu du Charisme lorsque vous tentez d'intimider quelqu'un.</p>",
         "label": "Chef de tribu"
       },
       "diplomat": {
         "name": "Diplomate (Civilisé)",
-        "description": "<p>You know two additional languages and can make yourself understood by anyone willing to do so. If all you do is talk you can act first at the beginning of any combat Turn.</p>",
+        "description": "<p>Vous connaissez deux langues supplémentaires et pouvez vous faire comprendre de toute personne disposée à vous écouter. Si vous ne faites que parler, vous pouvez agir en premier au début de n'importe quel tour de combat.</p>",
         "label": "Diplomate"
       },
       "forbidden_knowledge": {
         "name": "Connaissances interdites (Décadent)",
-        "description": "<p>You start the game with 4 randomly selected spells.</p>",
+        "description": "<p>Vous commencez le jeu avec 4 sorts choisis au hasard.</p>",
         "label": "Connaissances interdites"
       },
       "herbalist": {
         "name": "Herboriste (Barbare)",
-        "description": "<p>You can create d6 doses of healing balms (restores d6 HP + level each), hallucinogenic drugs or poisons (d6 damage per dose). You need a <strong>long rest</strong> in a natural environment to replenish it.</p>",
+        "description": "<p>Vous pouvez créer d6 doses de baumes de soin (restaurent d6 PV + votre niveau chacun), de drogues hallucinogènes ou de poisons (d6 dégâts par dose). Vous avez besoin d'un <strong>repos long</strong> dans un environnement naturel pour les reconstituer.</p>",
         "label": "Herboriste"
       },
       "hunter": {
         "name": "Chasseur (Barbare)",
-        "description": "<p>In combat your first arrow always hits, add your level to the damage.</p>",
+        "description": "<p>En combat, votre première flèche touche toujours ; ajoutez votre niveau aux dégâts.</p>",
         "label": "Chasseur"
       },
       "inventor": {
         "name": "Inventeur (Civilisé, Unique)",
-        "description": "<p>You know how to build 2 scientific marvels.</p>",
+        "description": "<p>Vous savez comment construire 2 merveilles scientifiques.</p>",
         "label": "Inventeur"
       },
       "legionnaire": {
         "name": "Legionnaire (Civilisé)",
-        "description": "<p>You are used to fighting in groups. Three times per session, a <strong>Nearby</strong> ally can re-roll a failed dodge, parry or attack roll.</p>",
-        "label": "Legionnaire"
+        "description": "<p>Vous avez l'habitude de combattre en groupe. Trois fois par session, un allié <strong>Proche</strong> peut relancer un jet d'esquive, de parade ou d'attaque raté.</p>",
+        "label": "Légionnaire"
       },
       "pit_fighter": {
         "name": "Combattant de fosse (Décadent)",
-        "description": "<p>Your unarmed damage is equal to your armed damage.</p>",
+        "description": "<p>Vos dégâts à mains nues sont égaux à vos dégâts avec arme.</p>",
         "label": "Combattant de fosse"
       },
       "raider": {
         "name": "Pilleur (Barbare)",
-        "description": "<p>When you get a critical success on an Attack roll you inflict damage equal to your Strength score (no need to roll the damage).</p>",
+        "description": "<p>Lorsque vous obtenez un succès critique sur un jet d'attaque, vous infligez des dégâts égaux à votre score de Force (sans avoir à lancer les dégâts).</p>",
         "label": "Pilleur"
       },
       "scout": {
         "name": "Éclaireur (Barbare)",
-        "description": "<p>You get Advantage on your initiative rolls.</p>",
+        "description": "<p>Vous avez l'Avantage à vos jets d'initiative.</p>",
         "label": "Éclaireur"
       },
       "shaman": {
-        "name": "Shaman (Barbarian)",
-        "description": "<p>You have made a pact with two spirits.</p>",
-        "label": "Shaman"
+        "name": "Chamane (Barbare)",
+        "description": "<p>Vous avez conclu un pacte avec deux esprits.</p>",
+        "label": "Chamane"
       },
       "snake_blood": {
         "name": "Sang de serpent (Décadent)",
-        "description": "<p>You're immune to poisons and venom.</p>",
+        "description": "<p>Vous êtes immunisé aux poisons et aux venins.</p>",
         "label": "Sang de serpent"
       },
       "sophist": {
         "name": "Sophiste (Civilisé)",
-        "description": "<p>You can make someone believe a blatant lie if you succeed at a <strong>CHA</strong> test. The 'effect' lasts one hour.</p>",
+        "description": "<p>Vous pouvez faire croire à un mensonge flagrant à quelqu'un si vous réussissez un test de <strong>CHA</strong>. L'« effet » dure une heure.</p>",
         "label": "Sophiste"
       },
       "storyteller": {
         "name": "Conteur (Barbare)",
-        "description": "<p>You always know d4 interesting things about objects, places or people (one roll per session). While you tell a story, your audience doesn't notice what happens <strong>Nearby</strong>.</p>",
+        "description": "<p>Vous connaissez toujours d4 choses intéressantes sur des objets, des lieux ou des personnes (un jet par session). Pendant que vous racontez une histoire, votre auditoire ne remarque pas ce qui se passe <strong>Proche</strong>.</p>",
         "label": "Conteur"
       },
       "street_urchin": {
         "name": "Gamin des rues (Civilisé)",
-        "description": "<p>Get <strong>Advantage</strong> on actions involving stealth, pick-pocketing, eavesdropping and streetwise.</p>",
+        "description": "<p>Obtenez l'<strong>Avantage</strong> aux actions impliquant la discrétion, le vol à la tire, l'écoute indiscrète et la débrouille des rues.</p>",
         "label": "Gamin des rues"
       },
       "surgeon": {
         "name": "Chirurgien (Civilisé)",
-        "description": "<p>Make an <strong>INT</strong> test when taking care of someone who has fallen to 0 HP. They roll a d4 on the Helpless table instead of a d6 if you succeed.</p>",
+        "description": "<p>Faites un test d'<strong>INT</strong> en soignant quelqu'un tombé à 0 PV. En cas de succès, il lance un d4 sur la table des Sans défense au lieu d'un d6.</p>",
         "label": "Chirurgien"
       },
       "survivor": {
         "name": "Survivant (Barbare)",
-        "description": "<p>It takes you 1d6 minutes to find something that can be used as a knife or club.</p>",
+        "description": "<p>Il vous faut 1d6 minutes pour trouver quelque chose qui peut servir de couteau ou de gourdin.</p>",
         "label": "Survivant"
       },
       "swordmaster": {
         "name": "Maître d'armes (Civilisé)",
-        "description": "<p>You can use <strong>DEX</strong> instead of <strong>STR</strong> when making a melee attack with one-handed bladed weapons.</p>",
+        "description": "<p>Vous pouvez utiliser la <strong>DEX</strong> au lieu de la <strong>FOR</strong> lorsque vous effectuez une attaque au corps à corps avec une arme blanche à une main.</p>",
         "label": "Maître d'armes"
       },
       "vicious": {
         "name": "Vicieux (Décadent)",
-        "description": "<p>Your damage die is now d8 (d6 unarmed).</p>",
+        "description": "<p>Votre dé de dégâts est désormais d8 (d6 à mains nues).</p>",
         "label": "Vicieux"
       },
       "warlock": {
         "name": "Sorcier (Décadent)",
-        "description": "<p>You have a pact with two demons.</p>",
+        "description": "<p>Vous avez conclu un pacte avec deux démons.</p>",
         "label": "Sorcier"
       },
       "wildling": {
         "name": "Sauvageon (Barbare)",
-        "description": "<p>You can take a <strong>long rest</strong> anywhere.</p>",
+        "description": "<p>Vous pouvez prendre un <strong>repos long</strong> n'importe où.</p>",
         "label": "Sauvageon"
       }
     },
@@ -324,16 +324,16 @@
     },
     "diceModifiers": {
         "bonus": {
-            "stronger": "Stronger Bonus (-3)",
-            "strong": "Strong Bonus (-2)",
-            "weak": "Weak Bonus (-1)"
+            "stronger": "Très fort bonus (-3)",
+            "strong": "Fort bonus (-2)",
+            "weak": "Faible bonus (-1)"
         },
         "malus": {
-            "stronger": "Stronger Malus (+3)",
-            "strong": "Strong Malus (+2)",
-            "weak": "Weak Malus (+1)"
+            "stronger": "Très fort malus (+3)",
+            "strong": "Fort malus (+2)",
+            "weak": "Faible malus (+1)"
         },
-        "neutral": "No Modifier (0)"
+        "neutral": "Aucun modificateur (0)"
     },
     "demons": {
       "tableName": "La vengeance du démon"
@@ -346,7 +346,7 @@
     "errors": {
       "actors": {
         "notFound": "Impossible de trouver l'acteur requis.",
-        "notOwned": "Cannot roll a die for an actor not owned."
+        "notOwned": "Impossible de lancer un dé pour un personnage qui ne vous appartient pas."
       },
       "attributes": {
         "invalid": "Paramètre d'attribut d'acteur non trouvé. Il s'agit d'un bug !",
@@ -397,19 +397,19 @@
         "disadvantage": "Désavantage",
         "doomDie": "Destin",
         "doomDieUpgrade": "Amélioration du dé de Destin",
-        "equipmentNotes": "Equipment notes",
+        "equipmentNotes": "Notes d'équipement",
         "firstBackground": "Historique 1",
         "gift": "Don",
         "hands": "Mains",
         "hitPoints": "PV",
         "hitPointsCurrent": "PV (Actuel)",
         "hitPointsMaximum": "PV (Maximum)",
-        "languageNotes": "Language notes",
+        "languageNotes": "Notes sur les langues",
         "level": "Niveau",
         "name": "Nom",
-        "nextLevel": "Next Level",
-        "numberOfSessions": "Number of sessions",
-        "opponentLevel": "Opponent level",
+        "nextLevel": "Niveau suivant",
+        "numberOfSessions": "Nombre de sessions",
+        "opponentLevel": "Niveau de l'adversaire",
         "origin": "Origine",
         "otherPossessions": "Autres possessions",
         "playerName": "Joueur",
@@ -422,7 +422,7 @@
         "shield": "Bouclier ?",
         "standardRoll": "Standard",
         "stories": "Historiques",
-        "storyForLevel": "Story for level",
+        "storyForLevel": "Histoire du niveau",
         "thirdBackground": "Historique 3",
         "title": "Titre",
         "threat": "Niveau de menace",
@@ -430,8 +430,10 @@
         "unique": "Unique",
         "usageDie": "Dé d'usage",
         "usageDieMax": "Dé d'usage max",
-        "value": "Value",
-        "vulnerabilities": "Vulnérabilités"
+        "value": "Valeur",
+        "vulnerabilities": "Vulnérabilités",
+        "requiredForNextLevel": "Nécessaire pour le niveau suivant",
+        "whatHappened": "Ce qui s'est passé depuis la dernière fois"
       },
       "titles": {
         "calculatedAttribute": "Consultez l'onglet Bases pour modifier vos attributs.",
@@ -473,8 +475,8 @@
         "rollParry": "Jet de défense (Parade).",
         "rollPerception": "Jet de perception.",
         "rollDie": "Lancer le dé",
-        "rollArmedDamage": "Roll armed damage die.",
-        "rollUnarmedDamage": "Roll unarmed damage die.",
+        "rollArmedDamage": "Lancer le dé de dégâts de l'arme.",
+        "rollUnarmedDamage": "Lancer le dé de dégâts à mains nues.",
         "success": "Succès !",
         "summonDemon": "Invoquez ce démon.",
         "summonSpirit": "Invoquez cet esprit."
@@ -482,63 +484,63 @@
     },
     "gifts": {
       "fortressOfTheMind": {
-        "label": "",
+        "label": "Forteresse de l'esprit",
         "name": "Forteresse de l'esprit (Balance)"
       },
       "meditation": {
-        "label": "",
+        "label": "Méditation",
         "name": "Méditation (Balance)"
       },
       "secondWind": {
-        "label": "",
+        "label": "Second souffle",
         "name": "Second souffle (Balance)"
       },
       "spiritAlliance": {
-        "label": "",
+        "label": "Alliance spirituelle",
         "name": "Alliance spirituelle (Balance)"
       },
       "survivorsLuck": {
-        "label": "",
+        "label": "Chance des survivants",
         "name": "Chance des survivants (Balance)"
       },
       "armorOfScars": {
-        "label": "",
+        "label": "Armure de cicatrices",
         "name": "Armure de cicatrices (Chaos)"
       },
       "bloodlust": {
-        "label": "",
+        "label": "Soif de sang",
         "name": "Soif de sang (Chaos)"
       },
       "darkRevelation": {
-        "label": "",
+        "label": "Sombre révélation",
         "name": "Sombre révélation (Chaos)"
       },
       "dubiousFriendships": {
-        "label": "",
+        "label": "Amitiés douteuses",
         "name": "Amitiés douteuses (Chaos)"
       },
       "paranoid": {
-        "label": "",
+        "label": "Paranoïa",
         "name": "Paranoïa (Chaos)"
       },
       "battleHardened": {
-        "label": "",
+        "label": "Endurci au combat",
         "name": "Endurci au combat (Loi)"
       },
       "resourceful": {
-        "label": "",
+        "label": "Débrouillard",
         "name": "Débrouillard (Loi)"
       },
       "riddleOfSteel": {
-        "label": "",
+        "label": "Enigme de l'Acier",
         "name": "Enigme de l'Acier (Loi)"
       },
       "toughAsNails": {
-        "label": "",
+        "label": "Solide comme un Roc",
         "name": "Solide comme un Roc (Loi)"
       },
       "willToLive": {
-        "label": "",
+        "label": "Volonté de Vivre",
         "name": "Volonté de Vivre (Loi)"
       }
     },
@@ -556,7 +558,7 @@
       "itemQuantity": "Quantité",
       "itemUsageDie": "Dé",
       "level": "Niveau",
-      "Languages": "Languages",
+      "Languages": "Langues",
       "random": "Générer un Personnage Aléatoirement",
       "spellName": "Sort",
       "spells": "Sorts",
@@ -564,11 +566,24 @@
       "spiritName": "Nom",
       "spirits": "Esprits",
       "statBonuses": "Bonus de Statistiques",
+      "statBonusValues": "Valeurs de bonus/malus",
       "story": "Histoire",
       "wealth": "Richesse",
       "weaponKind": "Type",
       "weaponName": "Arme",
       "weapons": "Armes"
+    },
+    "languages": {
+      "alashan": "Alashan",
+      "amaric": "Amaric",
+      "askavan": "Askavan",
+      "chaladim": "Chaladim",
+      "duhuang": "Duhuang",
+      "jurka": "Jurka",
+      "naruan": "Naruan",
+      "pictish": "Pictish",
+      "thyrenian": "Thyrenian",
+      "urgic": "Urgic"
     },
     "initiative": {
       "roll": "Test de SAGESSE pour l'initiative."
@@ -659,7 +674,7 @@
         "parryRoll": "Jet de parade",
         "perceptionRoll": "Jet de perception",
         "roll": "Résultat",
-        "rolled": "Rolled",
+        "rolled": "Jet",
         "summonDemon": "Invoquer un démon (Jet de Destin)",
         "usageDieRoll": "Dé d'usage"
       },
@@ -703,15 +718,15 @@
       "unique": "Unique"
     },
     "rollModal": {
-      "title": "Roll Modal!"
+      "title": "Lancer de dés !"
     },
     "rolls": {
       "attacks": {
         "dexterity": {
-          "title": "Ranged Weapon Attack"
+          "title": "Attaque d'arme à distance"
         },
         "strength": {
-          "title": "Melee Weapon Attack"
+          "title": "Attaque d'arme au corps à corps"
         }  
       },
       "tests": {

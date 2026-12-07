@@ -315,7 +315,8 @@
     },
     "errors": {
       "actors": {
-        "notFound": "Не вдалося знайти потрібного персонажа."
+        "notFound": "Не вдалося знайти потрібного персонажа.",
+        "notOwned": "Неможливо кинути кубик за персонажа, яким ви не володієте."
       },
       "attributes": {
         "invalid": "Параметр характеристики персонажа не знайдено. Це помилка!",
@@ -392,7 +393,17 @@
         "type": "Тип",
         "unique": "Унікальний",
         "usageDie": "Кубик використання",
-        "vulnerabilities": "Вразливості"
+        "vulnerabilities": "Вразливості",
+        "equipmentNotes": "Нотатки про спорядження",
+        "languageNotes": "Нотатки про мови",
+        "nextLevel": "Наступний рівень",
+        "numberOfSessions": "Кількість сесій",
+        "opponentLevel": "Рівень супротивника",
+        "requiredForNextLevel": "Потрібно для наступного рівня",
+        "storyForLevel": "Історія для рівня",
+        "usageDieMax": "Максимальний кубик витрат",
+        "value": "Вартість",
+        "whatHappened": "Що сталося від минулого разу"
       },
       "titles": {
         "calculatedAttribute": "Зверніться до вкладки «Основне», щоб змінити ваші характеристики.",
@@ -436,68 +447,70 @@
         "rollDie": "Кинути кубик.",
         "success": "Успіх!",
         "summonDemon": "Викликати цього демона.",
-        "summonSpirit": "Викликати цього духа."
+        "summonSpirit": "Викликати цього духа.",
+        "rollArmedDamage": "Кидок кубика урону зброєю.",
+        "rollUnarmedDamage": "Кидок кубика урону без зброї."
       }
     },
     "gifts": {
       "fortressOfTheMind": {
-        "label": "",
+        "label": "Фортеця розуму",
         "name": "Фортеця розуму (Рівновага)"
       },
       "meditation": {
-        "label": "",
+        "label": "Медитація",
         "name": "Медитація (Рівновага)"
       },
       "secondWind": {
-        "label": "",
+        "label": "Друге дихання",
         "name": "Друге дихання (Рівновага)"
       },
       "spiritAlliance": {
-        "label": "",
+        "label": "Союз із духами",
         "name": "Союз із духами (Рівновага)"
       },
       "survivorsLuck": {
-        "label": "",
+        "label": "Везіння вцілілого",
         "name": "Везіння вцілілого (Рівновага)"
       },
       "armorOfScars": {
-        "label": "",
+        "label": "Броня зі шрамів",
         "name": "Броня зі шрамів (Хаос)"
       },
       "bloodlust": {
-        "label": "",
+        "label": "Жага крові",
         "name": "Жага крові (Хаос)"
       },
       "darkRevelation": {
-        "label": "",
+        "label": "Темне одкровення",
         "name": "Темне одкровення (Хаос)"
       },
       "dubiousFriendships": {
-        "label": "",
+        "label": "Сумнівна дружба",
         "name": "Сумнівна дружба (Хаос)"
       },
       "paranoid": {
-        "label": "",
+        "label": "Параноїк",
         "name": "Параноїк (Хаос)"
       },
       "battleHardened": {
-        "label": "",
+        "label": "Загартований у боях",
         "name": "Загартований у боях (Закон)"
       },
       "resourceful": {
-        "label": "",
+        "label": "Винахідливий",
         "name": "Винахідливий (Закон)"
       },
       "riddleOfSteel": {
-        "label": "",
+        "label": "Загадка сталі",
         "name": "Загадка сталі (Закон)"
       },
       "toughAsNails": {
-        "label": "",
+        "label": "Міцний, як цвяхи",
         "name": "Міцний, як цвяхи (Закон)"
       },
       "willToLive": {
-        "label": "",
+        "label": "Воля до життя",
         "name": "Воля до життя (Закон)"
       }
     },
@@ -522,11 +535,25 @@
       "spiritName": "Ім'я",
       "spirits": "Духи",
       "statBonuses": "Бонуси стану",
+      "statBonusValues": "Значення бонусів/штрафів",
       "story": "Історія",
       "wealth": "Багатство",
       "weaponKind": "Тип",
       "weaponName": "Назва зброї",
-      "weapons": "Зброя"
+      "weapons": "Зброя",
+      "Languages": "Мови"
+    },
+    "languages": {
+      "alashan": "Алашан",
+      "amaric": "Амарик",
+      "askavan": "Аскаван",
+      "chaladim": "Чаладим",
+      "duhuang": "Духуан",
+      "jurka": "Джурка",
+      "naruan": "Наруан",
+      "pictish": "Піктська",
+      "thyrenian": "Тіренійська",
+      "urgic": "Ургійська"
     },
     "initiative": {
       "roll": "Перевіряємо мудрість для визначення ініціативи."
@@ -618,7 +645,8 @@
         "perceptionRoll": "Перевірка спостережливості",
         "roll": "Результат",
         "summonDemon": "Виклик демона (кидок кубика приреченості)",
-        "usageDieRoll": "Кубик використання"
+        "usageDieRoll": "Кубик використання",
+        "rolled": "Кидок"
       },
       "usageDie": {
         "downgraded": "Кубик зменшився до %DIE%.",
@@ -684,6 +712,14 @@
         "advantage": "З перевагою",
         "disadvantage": "З перешкодою",
         "standard": "Звичайна"
+      },
+      "attacks": {
+        "dexterity": {
+          "title": "Далека атака зброєю"
+        },
+        "strength": {
+          "title": "Ближня атака зброєю"
+        }
       }
     },
     "settings": {
@@ -736,6 +772,36 @@
         "unarmed": "Беззбройна"
       }
     },
-    "yes": "Так"
+    "yes": "Так",
+    "diceModifiers": {
+      "bonus": {
+        "strong": "Сильний бонус (-2)",
+        "stronger": "Дуже сильний бонус (-3)",
+        "weak": "Слабкий бонус (-1)"
+      },
+      "malus": {
+        "strong": "Сильний штраф (+2)",
+        "stronger": "Дуже сильний штраф (+3)",
+        "weak": "Слабкий штраф (+1)"
+      },
+      "neutral": "Без модифікатора (0)"
+    }
+  },
+  "TYPES": {
+    "Actor": {
+      "character": "Персонаж гравця",
+      "creature": "Істота"
+    },
+    "Item": {
+      "consumable": "Витратний предмет",
+      "creature_action": "Дія істоти",
+      "demon": "Демон",
+      "equipment": "Спорядження",
+      "gift": "Дар",
+      "origin": "Походження",
+      "spell": "Закляття",
+      "spirit": "Дух",
+      "weapon": "Зброя"
+    }
   }
 }
