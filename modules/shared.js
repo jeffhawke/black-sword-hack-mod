@@ -408,7 +408,7 @@ export async function handleRollAttributeDieEvent(event) {
         
         if(!isThisActorMine(actor.id) && !game.user.isGM) {
             console.error(`Cannot roll a die for an actor not owned.`);
-            ui.notifications.error(game.i18n.localize("bsh.errors.actors.unowned"));
+            ui.notifications.error(game.i18n.localize("bsh.errors.actors.notOwned"));
             return(false);
         }
         
@@ -635,7 +635,7 @@ export async function handleWeaponRollEvent(event) {
 
                 if(!isThisActorMine(weapon.actor.id) && !game.user.isGM) {
                     console.error(`Cannot roll a die for an actor not owned.`);
-                    ui.notifications.error(game.i18n.localize("bsh.errors.actors.unowned"));
+                    ui.notifications.error(game.i18n.localize("bsh.errors.actors.notOwned"));
                     return(false);
                 }
                 
