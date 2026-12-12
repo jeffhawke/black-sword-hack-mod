@@ -1,43 +1,55 @@
 import {onInfoIconClicked} from "../shared.js";
 
-export default class CreatureSheet extends foundry.appv1.sheets.ActorSheet {
-    static get defaultOptions() {
-        return(foundry.utils.mergeObject(super.defaultOptions,
-                                         {classes: ["bsh", "bsh-sheet", "bsh-character"],
-                                          height: 750,
-                                          template: "systems/black-sword-hack-mod/templates/sheets/creature-sheet.html",
-                                          width: 700}));
-    }
+export default class CreatureSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
+    static DEFAULT_OPTIONS = {
+        classes:  ["sheet", "bsh", "bsh-sheet", "bsh-character"],
+        form:     {closeOnSubmit: false,
+                   submitOnChange: true},
+        position: {width: 700,
+                   height: 750},
+        tag:      "form",
+        window:   {resizable: true}
+    };
+
+    static PARTS = {
+        main: {template: "systems/black-sword-hack-mod/templates/sheets/creature-sheet.html"}
+    };
 
     /** @override */
-    getData() {
-        const context = super.getData();
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
 
+        context.actor         = this.actor;
+        context.object        = this.actor;
+        context.items         = this.actor.items.contents;
+        context.owner         = this.actor.isOwner;
+        context.editable      = this.isEditable;
         context.configuration = CONFIG.configuration;
-        context.actions       = this._prepareActions(context); 
+        context.actions       = this._prepareActions(context);
 
         return(context);
     }
 
     /** @override */
-    get template() {
-        return(`systems/black-sword-hack-mod/templates/sheets/creature-sheet.html`);
-    }
+    _attachPartListeners(partId, htmlElement, options) {
+        super._attachPartListeners(partId, htmlElement, options);
 
-    activateListeners(html) {
-        html.find('input[type="number"]').on("input", this._onNumericInputChanged.bind(this));
-        html.find(".bsh-delete-action").click(this._onDeleteActionClicked.bind(this));
-        html.find(".bsh-info-icon").click(onInfoIconClicked);
-        super.activateListeners(html);
+        htmlElement.querySelectorAll('input[type="number"]').forEach((element) => {
+            element.addEventListener("input", this._onNumericInputChanged.bind(this));
+        });
+        htmlElement.querySelectorAll(".bsh-delete-action").forEach((element) => {
+            element.addEventListener("click", this._onDeleteActionClicked.bind(this));
+        });
+        htmlElement.querySelectorAll(".bsh-info-icon").forEach((element) => {
+            element.addEventListener("click", onInfoIconClicked);
+        });
     }
 
     _onDeleteActionClicked(event) {
         let actionId = event.currentTarget.dataset.id;
 
         if(actionId) {
-            let data = super.getData();
-
-            data.actor.deleteEmbeddedDocuments("Item", [actionId], {render: true});
+            this.actor.deleteEmbeddedDocuments("Item", [actionId], {render: true});
         } else {
             console.error("Delete action clicked but clicked icon has no action id data attribute.");
         }
