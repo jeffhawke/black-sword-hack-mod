@@ -33,24 +33,38 @@ import {castSpell,
         resetSpellState,
         resetSpellStatesForActor} from '../spells.js';
 
-export default class CharacterSheet extends foundry.appv1.sheets.ActorSheet {
-    static get defaultOptions() {
-        return(foundry.utils.mergeObject(super.defaultOptions,
-                                         {classes: ["bsh", "bsh-sheet", "bsh-character"],
-                                          height: 920,
-                                          template: "systems/black-sword-hack-mod/templates/sheets/character-sheet-decorated.html"}));
-    }
+export default class CharacterSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
+    static DEFAULT_OPTIONS = {
+        classes:  ["sheet", "bsh", "bsh-sheet", "bsh-character"],
+        form:     {closeOnSubmit: false,
+                   submitOnChange: true},
+        position: {width: 800, height: 920},
+        tag:      "form",
+        window:   {resizable: true}
+    };
+
+    static PARTS = {
+        main: {template: "systems/black-sword-hack-mod/templates/sheets/character-sheet-decorated.html"}
+    };
 
     /** @override */
-    getData() {
-        const context = super.getData();
-        let   data    = context.actor.system;
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+        const actor   = this.actor;
+        const data    = actor.system;
 
-        context.flags         = context.actor.flags;
+        context.actor         = actor;
+        context.object        = actor;
+        context.data          = data;
+        context.system        = data;
+        context.items         = actor.items.contents;
+        context.flags         = actor.flags;
+        context.cssClass      = "bsh bsh-sheet bsh-character bsh-character-sheet";
         context.customOrigins = game.settings.get("black-sword-hack-mod", "customOrigins");
+
         Object.keys(data.stories).forEach((key) => data.stories[key].configuration = CONFIG.configuration);
 
-        if(context.actor.type === "character") {
+        if(actor.type === "character") {
             this._prepareCharacterData(context);
         }
 
@@ -67,42 +81,43 @@ export default class CharacterSheet extends foundry.appv1.sheets.ActorSheet {
     }
 
     /** @override */
-    get template() {
-        return(`systems/black-sword-hack-mod/templates/sheets/character-sheet-decorated.html`);
-    }
+    _attachPartListeners(partId, htmlElement, options) {
+        super._attachPartListeners(partId, htmlElement, options);
 
-    activateListeners(html) {
-        html.find(".bsh-tab-label").click(this._onTabLabelClicked.bind(this));
-        html.find(".bsh-attribute-roll-icon").click(this._onAttributeRollClicked.bind(this));
-        html.find(".bsh-background-select").click(this._onBackgroundSelected.bind(this));
-        html.find(".bsh-dice-roll-icon").click(this._onDieRollClicked.bind(this));
-        html.find(".bsh-damage-dice-roll-icon").click(this._onDamageDieRollClicked.bind(this));
-        html.find(".bsh-usage-die-roll-icon").click(this._onUsageDieRollClicked.bind(this));
-        html.find(".bsh-attack-roll-icon").click(this._onWeaponRollClicked.bind(this));
-        html.find(".bsh-delete-item-icon").click(this._onDeleteItemClicked.bind(this));
-        html.find(".bsh-decrease-quantity-icon").click(this._onDecreaseItemQuantityClicked.bind(this));
-        html.find(".bsh-increase-quantity-icon").click(this._onIncreaseItemQuantityClicked.bind(this));
-        html.find(".bsh-reset-usage-die-icon").click(this._onResetUsageDieClicked.bind(this));
-        html.find(".bsh-info-icon").click(onInfoIconClicked);
-        html.find(".bsh-item-name").click(this._onItemNameClicked.bind(this));
-        html.find(".bsh-cast-spell-icon").click(this._onCastSpellClicked.bind(this));
-        html.find(".bsh-reset-spell-state-icon").click(this._onResetSpellStateClicked.bind(this));
-        html.find(".bsh-reset-all-spells-icon").click(this._onResetAllSpellStatesClicked.bind(this));
-        html.find(".bsh-doom-roll-icon").click(this._onRollDoomDieClicked.bind(this));
-        html.find(".bsh-reset-dark-pact-icon").click(this._onResetDarkPactClicked.bind(this));
-        html.find(".bsh-summon-demon-icon").click(this._onSummonDemonClicked.bind(this));
-        html.find(".bsh-summon-spirit-icon").click(this._onSummonSpiritClicked.bind(this));
-        html.find(".bsh-random-character-generator-button").click(this._onRandomizeMyCharacterClicked.bind(this));
-        html.find(".bsh-rest-icon").click(this._onTakeRestClicked.bind(this));
-        html.find(".bsh-triswitch-segment").click(this._onChangeTriswitchState.bind(this));
-        
-        initializeCollapsibles();
-        super.activateListeners(html);
+        const bind = (selector, handler) => {
+            htmlElement.querySelectorAll(selector).forEach((element) => element.addEventListener("click", handler));
+        };
+
+        bind(".bsh-tab-label", this._onTabLabelClicked.bind(this));
+        bind(".bsh-attribute-roll-icon", this._onAttributeRollClicked.bind(this));
+        bind(".bsh-background-select", this._onBackgroundSelected.bind(this));
+        bind(".bsh-dice-roll-icon", this._onDieRollClicked.bind(this));
+        bind(".bsh-damage-dice-roll-icon", this._onDamageDieRollClicked.bind(this));
+        bind(".bsh-usage-die-roll-icon", this._onUsageDieRollClicked.bind(this));
+        bind(".bsh-attack-roll-icon", this._onWeaponRollClicked.bind(this));
+        bind(".bsh-delete-item-icon", this._onDeleteItemClicked.bind(this));
+        bind(".bsh-decrease-quantity-icon", this._onDecreaseItemQuantityClicked.bind(this));
+        bind(".bsh-increase-quantity-icon", this._onIncreaseItemQuantityClicked.bind(this));
+        bind(".bsh-reset-usage-die-icon", this._onResetUsageDieClicked.bind(this));
+        bind(".bsh-info-icon", onInfoIconClicked);
+        bind(".bsh-item-name", this._onItemNameClicked.bind(this));
+        bind(".bsh-cast-spell-icon", this._onCastSpellClicked.bind(this));
+        bind(".bsh-reset-spell-state-icon", this._onResetSpellStateClicked.bind(this));
+        bind(".bsh-reset-all-spells-icon", this._onResetAllSpellStatesClicked.bind(this));
+        bind(".bsh-doom-roll-icon", this._onRollDoomDieClicked.bind(this));
+        bind(".bsh-reset-dark-pact-icon", this._onResetDarkPactClicked.bind(this));
+        bind(".bsh-summon-demon-icon", this._onSummonDemonClicked.bind(this));
+        bind(".bsh-summon-spirit-icon", this._onSummonSpiritClicked.bind(this));
+        bind(".bsh-random-character-generator-button", this._onRandomizeMyCharacterClicked.bind(this));
+        bind(".bsh-rest-icon", this._onTakeRestClicked.bind(this));
+        bind(".bsh-triswitch-segment", this._onChangeTriswitchState.bind(this));
+
+        initializeCollapsibles(htmlElement);
     }
     
     _onBackgroundSelected(event) {
         if(event.currentTarget.value !== "") {
-            let actor = game.actors.get(this.object.id);
+            let actor = game.actors.get(this.actor.id);
             if(actor) {
                 calculateCharacterData(actor, CONFIG.configuration);
             } else {
@@ -345,32 +360,22 @@ export default class CharacterSheet extends foundry.appv1.sheets.ActorSheet {
     }
 
     _onTabLabelClicked(event) {
-        let element   = event.currentTarget;
+        let element = event.currentTarget;
+
         event.preventDefault();
         if(element.dataset.tab !== undefined && element.dataset.actor !== undefined) {
-            let actor     = null;
-            let container = Array.from(document.querySelectorAll(".bsh-character-sheet")).filter((e) => e.dataset.id === element.dataset.actor);
-    
-            if(container.length === 1) {            
-                let data      = {system: {tabSelected: element.dataset.tab}};
+            let actor = getActorById(element.dataset.actor);
 
-                container = container[0];
-                if(!container) {
-                    throw("Failed to locate the character sheet container element.");
-                }
-
-                actor = getActorById(element.dataset.actor);
-                if(!actor) {
-                    throw(`Failed to locate an actor with an id of ${container.data.id}.`);
-                }
-
-                data.id = actor.id;
-                actor.update(data, {diff: true});
-                this.selectTabLabel(element.dataset.tab, actor);
-                this.showTabBody(element.dataset.tab, actor);
-            } else {
+            if(!actor) {
+                console.error(`Failed to locate an actor with an id of ${element.dataset.actor}.`);
                 return(false);
             }
+
+            let data = {id: actor.id, system: {tabSelected: element.dataset.tab}};
+
+            actor.update(data, {diff: true});
+            this.selectTabLabel(element.dataset.tab, actor);
+            this.showTabBody(element.dataset.tab, actor);
         }
         return(false);
     }
@@ -443,7 +448,7 @@ export default class CharacterSheet extends foundry.appv1.sheets.ActorSheet {
         context.configuration.customOrigins  = this._getCustomOrigins();
         calculateCharacterData(context, CONFIG.configuration);
 
-        context.backgrounds = getCharacterBackgrounds(this.object);
+        context.backgrounds = getCharacterBackgrounds(this.actor);
         context.consumables = context.items.filter((item) => item.type === "consumable");
         context.demons      = context.items.filter((item) => item.type === "demon");
         context.equipment   = context.items.filter((item) => item.type === "equipment");
@@ -457,34 +462,42 @@ export default class CharacterSheet extends foundry.appv1.sheets.ActorSheet {
     }
 
     selectTabLabel(tabName, actor) {
-        let rootElement = Array.from(document.querySelectorAll(".bsh-character-sheet")).filter((e) => e.dataset.id === actor._id);
+        let rootElement = this.element;
 
-        if(rootElement.length === 1) {
-            let tabLabels = rootElement[0].getElementsByClassName("bsh-tab-label");
-            for(let i = 0; i < tabLabels.length; i++) {
-                if(tabLabels[i].dataset.tab === tabName) {
-                    tabLabels[i].classList.add("bsh-tab-selected");
-                } else {
-                    tabLabels[i].classList.remove("bsh-tab-selected");
-                }
-            }
-        } else {
+        if(!rootElement) {
             console.error(`Failed to locate the character sheet for actor id '${actor._id}'.`);
+            return;
+        }
+
+        let tabLabels = rootElement.getElementsByClassName("bsh-tab-label");
+
+        for(let i = 0; i < tabLabels.length; i++) {
+            if(tabLabels[i].dataset.tab === tabName) {
+                tabLabels[i].classList.add("bsh-tab-selected");
+            } else {
+                tabLabels[i].classList.remove("bsh-tab-selected");
+            }
         }
     }
 
     showTabBody(tabName, actor) {
-        let rootElement = Array.from(document.querySelectorAll(".bsh-character-sheet")).filter((e) => e.dataset.id === actor._id);
+        let rootElement = this.element;
 
-        if(rootElement.length === 1) {
-            let tabBodies = rootElement[0].getElementsByClassName("bsh-tab-body");
-
-            for(let i = 0; i < tabBodies.length; i++) {
-                tabBodies[i].classList.add("bsh-tab-hidden");
-            }
-            rootElement[0].getElementsByClassName(`bsh-${tabName}-tab`)[0].classList.remove("bsh-tab-hidden");
-        } else {
+        if(!rootElement) {
             console.error(`Failed to locate the character sheet for actor id '${actor._id}'.`);
+            return;
+        }
+
+        let tabBodies = rootElement.getElementsByClassName("bsh-tab-body");
+
+        for(let i = 0; i < tabBodies.length; i++) {
+            tabBodies[i].classList.add("bsh-tab-hidden");
+        }
+
+        let selectedTab = rootElement.getElementsByClassName(`bsh-${tabName}-tab`)[0];
+
+        if(selectedTab) {
+            selectedTab.classList.remove("bsh-tab-hidden");
         }
     }
 }

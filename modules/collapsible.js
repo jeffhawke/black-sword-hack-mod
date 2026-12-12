@@ -13,6 +13,9 @@ export function initializeCollapsibles(container=document) {
         let expanded = (widget.dataset.expanded === "true");
         let icons    = toggle.querySelectorAll(".collapsible-widget-icon");
 
+        if(toggle.dataset.collapsibleBound === "true") continue;
+        toggle.dataset.collapsibleBound = "true";
+
         toggle.addEventListener("click", (e) => onCollapsibleToggleClicked(e, toggle, target));
         if(expanded) {
             icons[0].classList.add("bsh-hidden");

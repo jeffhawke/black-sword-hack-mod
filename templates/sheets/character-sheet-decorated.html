@@ -1,10 +1,10 @@
-<form class="{{cssClass}} bsh-character-sheet" data-id="{{actor.id}}" autocomplete="off">
+<div class="{{cssClass}} bsh-character-sheet" data-id="{{actor.id}}" autocomplete="off">
     <div class="bsh-cs-decorated-container" data-actor="{{actor.id}}">
         <div class="bsh-cs-left-side">
             <!-- Character Image -->
             <div class="bsh-cs-img">
                 <center>
-                    <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="96" width="96"/>
+                    <img src="{{actor.img}}" data-edit="img" data-action="editImage" title="{{actor.name}}" height="96" width="96"/>
                 </center>
                 <div>
                     <center>
@@ -60,4 +60,4 @@
             </div>
         </div>
     </div>
-</form>
+</div>
