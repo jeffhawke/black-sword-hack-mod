@@ -1,20 +1,26 @@
-export default class EquipmentSheet  extends foundry.appv1.sheets.ItemSheet {
-    static get defaultOptions() {
-        return(foundry.utils.mergeObject(super.defaultOptions,
-                                         {classes:  ["bsh", "bsh-sheet", "bsh-equipment-sheet", "sheet"],
-                                          height:   450,
-                                          template: "systems/bsh/templates/sheets/equipment-sheet.html",
-                                          width:    600}));
-    }
+export default class EquipmentSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
+    static DEFAULT_OPTIONS = {
+        classes:  ["sheet", "bsh", "bsh-sheet", "bsh-equipment-sheet"],
+        form:     {closeOnSubmit: false,
+                   submitOnChange: true},
+        position: {width: 600, height: 450},
+        tag:      "form",
+        window:   {resizable: true}
+    };
 
-    get template() {
-        return("systems/black-sword-hack-mod/templates/sheets/equipment-sheet.html");
-    }
+    static PARTS = {
+        main: {template: "systems/black-sword-hack-mod/templates/sheets/equipment-sheet.html"}
+    };
 
-    getData() {
-        let context = super.getData();
+    /** @override */
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
 
+        context.item          = this.item;
+        context.data          = this.item;
+        context.cssClass      = "sheet bsh bsh-sheet bsh-equipment-sheet";
         context.configuration = CONFIG.configuration;
+
         return(context);
     }
 }

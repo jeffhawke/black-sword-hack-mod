@@ -1,33 +1,47 @@
 import BackgroundDialog from "../dialogs/background_dialog.js";
 
-export default class OriginSheet extends foundry.appv1.sheets.ItemSheet {
-    static get defaultOptions() {
-        return(foundry.utils.mergeObject(super.defaultOptions,
-                                         {classes: ["bsh", "bsh-sheet", "bsh-origin"],
-                                          height: 600,
-                                             template: "systems/black-sword-hack-mod/templates/sheets/origin-sheet.html",
-                                          width: 700}));
+export default class OriginSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
+    static DEFAULT_OPTIONS = {
+        classes:  ["sheet", "bsh", "bsh-sheet", "bsh-origin"],
+        form:     {closeOnSubmit: false,
+                   submitOnChange: true},
+        position: {width: 700, height: 600},
+        tag:      "form",
+        window:   {resizable: true}
+    };
+
+    static PARTS = {
+        main: {template: "systems/black-sword-hack-mod/templates/sheets/origin-sheet.html"}
+    };
+
+    /** @override */
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+
+        context.item              = this.item;
+        context.data              = this.item;
+        context.cssClass          = "sheet bsh bsh-sheet bsh-origin";
+        context.configuration     = CONFIG.configuration;
+        context.backgroundObjects = this.item.system.backgrounds.map((definition) => JSON.parse(definition));
+
+        return(context);
     }
 
-    get template() {
-        return("systems/black-sword-hack-mod/templates/sheets/origin-sheet.html");
-    }
+    /** @override */
+    _attachPartListeners(partId, htmlElement, options) {
+        super._attachPartListeners(partId, htmlElement, options);
 
-    getData() {
-        let data = super.getData();
-        data.configuration                 = CONFIG.configuration;
-        data.data.system.backgroundObjects = data.data.system.backgrounds.map((definition) => JSON.parse(definition));
-        return(data);
-    }
+        const bind = (selector, handler) => {
+            htmlElement.querySelectorAll(selector).forEach((element) => element.addEventListener("click", handler.bind(this)));
+        };
 
-    activateListeners(html) {
-        html.find(".bsh-new-background-icon").click(this._onNewBackgroundClicked.bind(this));
-        html.find(".bsh-background-column").click(this._onEditBackgroundClicked.bind(this));
-        html.find(".bsh-background-checkbox").click(this._onBackgroundSelectionClicked.bind(this));
-        html.find(".bsh-delete-background-icon").click(this._onDeleteBackgroundClicked.bind(this));
+        bind(".bsh-new-background-icon", this._onNewBackgroundClicked);
+        bind(".bsh-background-column", this._onEditBackgroundClicked);
+        bind(".bsh-background-checkbox", this._onBackgroundSelectionClicked);
+        bind(".bsh-delete-background-icon", this._onDeleteBackgroundClicked);
 
-        Array.from(html.find(".bsh-background-column")).forEach((row) => row.dataset.origin = this.object.id);
-        super.activateListeners(html);
+        htmlElement.querySelectorAll(".bsh-background-column").forEach((row) => row.dataset.origin = this.item.id);
+
         if(!game.settings.get("black-sword-hack-mod", "customOrigins")) {
             ui.notifications.error(game.i18n.localize("bsh.errors.origins.custom.inactive"));
         }
@@ -62,18 +76,18 @@ export default class OriginSheet extends foundry.appv1.sheets.ItemSheet {
         if(!icon.classList.contains("bsh-greyed-out")) {
             let checkboxes  = sheetBody.querySelectorAll('input[type="checkbox"]:checked');
             let keys        = Array.from(checkboxes).map((c) => c.dataset.key);
-            let backgrounds = this.object.system.backgrounds.map((e) => JSON.parse(e));
+            let backgrounds = this.item.system.backgrounds.map((e) => JSON.parse(e));
 
             console.log("KEYS:", keys);
             backgrounds = backgrounds.filter((e) => !keys.includes(e.key));
             console.log("BACKGROUNDS:", backgrounds);
             backgrounds = backgrounds.map((e) => JSON.stringify(e));
-            this.object.update({system: {backgrounds: backgrounds}}, {diff: true})
+            this.item.update({system: {backgrounds: backgrounds}}, {diff: true})
         }        
     }
 
     _onEditBackgroundClicked(event) {
-        let origin     = this.object;
+        let origin     = this.item;
         let key        = event.currentTarget.dataset.key;
         let background = origin.system.backgrounds.find((entry) => JSON.parse(entry).key === key);
 

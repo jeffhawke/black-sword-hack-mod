@@ -1,4 +1,4 @@
-<form class="{{cssClass}}" autocomplete="off">
+<div class="{{cssClass}}" data-id="{{item.id}}" autocomplete="off">
     <div class="bsh-creature-action-body">
         <div>
             <div class="bsh-field">
@@ -8,7 +8,7 @@
 
             <div class="bsh-field">
                 <label for="system.description" class="bsh-label">{{localize "bsh.fields.labels.description"}}</label>
-                {{editor item.system.description target="system.description" button=true owner=owner editable=editable}}
+                <prose-mirror name="system.description" value="{{item.system.description}}" toggled>{{{item.system.description}}}</prose-mirror>
             </div>
         </div>
 
@@ -56,4 +56,4 @@
         </div>
         <br>
     </div>
-</form>
+</div>

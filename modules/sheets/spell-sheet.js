@@ -1,12 +1,27 @@
-export default class SpellSheet  extends foundry.appv1.sheets.ItemSheet {
-    get template() {
-        return("systems/black-sword-hack-mod/templates/sheets/spell-sheet.html");
-    }
+export default class SpellSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
+    static DEFAULT_OPTIONS = {
+        classes:  ["sheet", "bsh", "bsh-sheet", "bsh-spell"],
+        form:     {closeOnSubmit: false,
+                   submitOnChange: true},
+        position: {width: 500, height: 600},
+        tag:      "form",
+        window:   {resizable: true}
+    };
 
-    getData() {
-        let data = super.getData();
-        data.configuration = CONFIG.configuration;
-        data.disabled      = (data.item.system.state === "unavailable");
-        return(data);
+    static PARTS = {
+        main: {template: "systems/black-sword-hack-mod/templates/sheets/spell-sheet.html"}
+    };
+
+    /** @override */
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+
+        context.item          = this.item;
+        context.data          = this.item;
+        context.cssClass      = "sheet bsh bsh-sheet bsh-spell";
+        context.configuration = CONFIG.configuration;
+        context.disabled      = (this.item.system.state === "unavailable");
+
+        return(context);
     }
 }

@@ -1,25 +1,27 @@
-export default class CreatureActionSheet extends foundry.appv1.sheets.ItemSheet {
-    static get defaultOptions() {
-        return(foundry.utils.mergeObject(super.defaultOptions,
-                                         {classes: ["bsh", "bsh-sheet", "bsh-creature-action"],
-                                          height: 375,
-                                          width: 750}));
-    }
+export default class CreatureActionSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
+    static DEFAULT_OPTIONS = {
+        classes:  ["sheet", "bsh", "bsh-sheet", "bsh-creature-action"],
+        form:     {closeOnSubmit: false,
+                   submitOnChange: true},
+        position: {width: 750, height: 375},
+        tag:      "form",
+        window:   {resizable: true}
+    };
 
-    get template() {
-        return("systems/black-sword-hack-mod/templates/sheets/creature-action-sheet.html");
-    }
+    static PARTS = {
+        main: {template: "systems/black-sword-hack-mod/templates/sheets/creature-action-sheet.html"}
+    };
 
-    getData() {
-        let data = super.getData();
+    /** @override */
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
 
-        data.configuration = CONFIG.configuration;
-        return(data);
-    }
+        context.item          = this.item;
+        context.data          = this.item;
+        context.cssClass      = "sheet bsh bsh-sheet bsh-creature-action";
+        context.configuration = CONFIG.configuration;
 
-    activateListeners(html) {
-        // html.find('.bsh-attribute-selector').on("change", (e) => this._onAttributeSelectionChange(e, html));
-        super.activateListeners(html);
+        return(context);
     }
 
     _onAttributeSelectionChange(event, html) {

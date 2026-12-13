@@ -1,19 +1,26 @@
-export default class DemonSheet  extends foundry.appv1.sheets.ItemSheet {
-    static get defaultOptions() {
-        return(foundry.utils.mergeObject(super.defaultOptions,
-                                         {classes: ["bsh", "bsh-sheet", "bsh-demon"],
-                                          height: 350,
-                                             template: "systems/black-sword-hack-mod/templates/sheets/demon-sheet.html",
-                                          width: 700}));
-    }
+export default class DemonSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
+    static DEFAULT_OPTIONS = {
+        classes:  ["sheet", "bsh", "bsh-sheet", "bsh-demon"],
+        form:     {closeOnSubmit: false,
+                   submitOnChange: true},
+        position: {width: 700, height: 350},
+        tag:      "form",
+        window:   {resizable: true}
+    };
 
-    get template() {
-        return("systems/black-sword-hack-mod/templates/sheets/demon-sheet.html");
-    }
+    static PARTS = {
+        main: {template: "systems/black-sword-hack-mod/templates/sheets/demon-sheet.html"}
+    };
 
-    getData() {
-        let data = super.getData();
-        data.configuration = CONFIG.configuration;
-        return(data);
+    /** @override */
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+
+        context.item          = this.item;
+        context.data          = this.item;
+        context.cssClass      = "sheet bsh bsh-sheet bsh-demon";
+        context.configuration = CONFIG.configuration;
+
+        return(context);
     }
 }

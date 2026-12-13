@@ -1,11 +1,26 @@
-export default class SpiritSheet  extends foundry.appv1.sheets.ItemSheet {
-    get template() {
-        return("systems/black-sword-hack-mod/templates/sheets/spirit-sheet.html");
-    }
+export default class SpiritSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
+    static DEFAULT_OPTIONS = {
+        classes:  ["sheet", "bsh", "bsh-sheet", "bsh-spirit"],
+        form:     {closeOnSubmit: false,
+                   submitOnChange: true},
+        position: {width: 500, height: 600},
+        tag:      "form",
+        window:   {resizable: true}
+    };
 
-    getData() {
-        let data = super.getData();
-        data.configuration = CONFIG.configuration;
-        return(data);
+    static PARTS = {
+        main: {template: "systems/black-sword-hack-mod/templates/sheets/spirit-sheet.html"}
+    };
+
+    /** @override */
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+
+        context.item          = this.item;
+        context.data          = this.item;
+        context.cssClass      = "sheet bsh bsh-sheet bsh-spirit";
+        context.configuration = CONFIG.configuration;
+
+        return(context);
     }
 }
