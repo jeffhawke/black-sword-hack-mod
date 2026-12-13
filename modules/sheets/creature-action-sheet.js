@@ -3,7 +3,7 @@ export default class CreatureActionSheet extends foundry.applications.api.Handle
         classes:  ["sheet", "bsh", "bsh-sheet", "bsh-creature-action"],
         form:     {closeOnSubmit: false,
                    submitOnChange: true},
-        position: {width: 750, height: 375},
+        position: {width: 750, height: 450},
         tag:      "form",
         window:   {resizable: true}
     };

@@ -3,7 +3,7 @@ export default class ConsumableSheet extends foundry.applications.api.Handlebars
         classes:  ["sheet", "bsh", "bsh-sheet", "bsh-consumable"],
         form:     {closeOnSubmit: false,
                    submitOnChange: true},
-        position: {width: 600, height: 450},
+        position: {width: 600, height: 500},
         tag:      "form",
         window:   {resizable: true}
     };
