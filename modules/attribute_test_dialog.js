@@ -1,5 +1,5 @@
 import {logAttributeTest, logAttackRoll} from './chat_messages.js';
-import {calculateCharacterData, rollEm} from './shared.js';
+import {calculateCharacterData} from './shared.js';
 
 export default class AttributeTestDialog extends foundry.applications.api.DialogV2 {
     constructor(actor, attribute, settings={}, options={}) {

@@ -23,18 +23,4 @@ export default class CreatureActionSheet extends foundry.applications.api.Handle
 
         return(context);
     }
-
-    _onAttributeSelectionChange(event, html) {
-        let field = html[0].querySelector('input[name="system.attributes"]');
-        let selected = html[0].querySelectorAll(".bsh-attribute-selector:checked");
-
-        if(selected.length > 0) {
-            let names = [];
-
-            selected.forEach((checkbox) => names.push(checkbox.value));
-            field.value = names.join(",");
-        } else {
-            field.value = "none";
-        }
-    }
 }
