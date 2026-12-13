@@ -35,7 +35,8 @@ export default class CreatureSheet extends foundry.applications.api.HandlebarsAp
         super._attachPartListeners(partId, htmlElement, options);
 
         htmlElement.querySelectorAll('input[type="number"]').forEach((element) => {
-            element.addEventListener("input", this._onNumericInputChanged.bind(this));
+            element.dataset.value = element.value;
+            element.addEventListener("change", this._onNumericInputChanged.bind(this));
         });
         htmlElement.querySelectorAll(".bsh-delete-action").forEach((element) => {
             element.addEventListener("click", this._onDeleteActionClicked.bind(this));
@@ -58,7 +59,7 @@ export default class CreatureSheet extends foundry.applications.api.HandlebarsAp
     _onNumericInputChanged(event) {
         let field = event.currentTarget;
 
-        if(!field.checkValidity()) {
+        if(!field.checkValidity() || field.value === "") {
             field.value = field.dataset.value;
         } else {
             field.dataset.value = field.value;

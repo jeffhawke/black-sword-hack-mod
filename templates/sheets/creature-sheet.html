@@ -59,7 +59,7 @@
 
         <div class="bsh-field">
             <label for="system.description" class="bsh-label">{{localize "bsh.fields.labels.description"}}</label>
-            {{editor actor.system.description target="system.description" button=true owner=owner editable=editable}}
+            <prose-mirror name="system.description" value="{{actor.system.description}}" toggled>{{{actor.system.description}}}</prose-mirror>
         </div>
         <br>
     </div>
