@@ -16,30 +16,65 @@ const STAT_ATTRIBUTES   = ["charisma", "constitution", "dexterity", "intelligenc
 const STAT_BONUS_VALUES = ["+3", "+2", "+1", "+0", "-1", "-2", "-3"];
 
 
-export default class BackgroundDialog extends FormApplication {
-    static get defaultOptions() {
-        return(foundry.utils.mergeObject(super.defaultOptions,
-                                         {closeOnSubmit: false,
-                                          height:        550,
-                                          template:      "systems/black-sword-hack-mod/templates/dialogs/background.html",
-                                          title:         "Background",
-                                          width:         575}));
+export default class BackgroundDialog extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2) {
+    static DEFAULT_OPTIONS = {
+        classes:  ["dialog", "bsh-background-dialog"],
+        position: {width: 575, height: 550},
+        tag:      "div",
+        window:   {resizable: false}
+    };
+
+    static PARTS = {
+        main: {template: "systems/black-sword-hack-mod/templates/dialogs/background.html"}
+    };
+
+    constructor({background = {}, originId = null, newOrigin = false, title = "Background"} = {}) {
+        super({window: {title: title}});
+
+        this._background = foundry.utils.mergeObject(foundry.utils.mergeObject({}, STARTING_OBJECT), background);
+        this._newOrigin  = (newOrigin === true);
+        this._originId   = originId;
     }
 
-    constructor(settings) {
-        let buttons = {save: {callback: () => this._saveBackground(),
-                              label: game.i18n.localize("bsh.buttons.save")}};
+    /** @override */
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
 
-        super(Object.assign(foundry.utils.mergeObject({},
-                                                      (settings.data.background || STARTING_OBJECT)),
-                                                      settings,
-                                                      {buttons: buttons}));
-        this._newOrigin = (settings.newOrigin === true);
-        this._originId  = settings.originId;
+        context.object      = this._background;
+        context.statBonuses = this._statBonuses();
+
+        return(context);
+    }
+
+    /** @override */
+    _attachPartListeners(partId, htmlElement, options) {
+        super._attachPartListeners(partId, htmlElement, options);
+
+        let form       = htmlElement.matches("form") ? htmlElement : htmlElement.querySelector("form");
+        let keyField   = form.querySelector('input[name="key"]');
+        let nameField  = form.querySelector('input[name="name"]');
+        let saveButton = form.querySelector(".save-button");
+
+        form.querySelector(".close-button").addEventListener("click", this._onCloseClicked.bind(this));
+        saveButton.addEventListener("click", this._onSaveClicked.bind(this));
+        form.addEventListener("submit", this._onSaveClicked.bind(this));
+
+        nameField.addEventListener("input", this._onNameChanged.bind(this));
+        saveButton.disabled = (nameField.value.trim() === "");
+
+        if(this.isNewOrigin) {
+            nameField.addEventListener("input", () => {
+                this._updateKey(nameField, keyField);
+            });
+        }
+
+        if(keyField.value.trim() === "") {
+            this._background.key = keyField.value = stringToKey(nameField.value);
+        }
     }
 
     get background() {
-        let object = this.object;
+        let object = this._background;
 
         return({description: object.description,
                 index:       parseInt(object.index),
@@ -67,13 +102,11 @@ export default class BackgroundDialog extends FormApplication {
         return(this._originId);
     }
 
-
-    getData(options = {}) {
-        let data    = super.getData();
+    _statBonuses() {
         let bonuses = {};
 
         STAT_ATTRIBUTES.forEach((attribute) => {
-            let current = `${(this.object.stats ? this.object.stats[attribute] : "")}`.trim();
+            let current = `${(this._background.stats ? this._background.stats[attribute] : "")}`.trim();
 
             if(current === "0" || !STAT_BONUS_VALUES.includes(current)) {
                 current = "+0";
@@ -86,50 +119,22 @@ export default class BackgroundDialog extends FormApplication {
             });
         });
 
-        data.statBonuses = bonuses;
-
-        return(data);
+        return(bonuses);
     }
 
-    activateListeners(html) {
-        let keyField   = html.find('input[name="key"]')[0];
-        let nameField  = html.find('input[name="name"]')[0];
-        let saveButton = html.find(".save-button");
+    _readForm() {
+        let form   = this.element.querySelector("form");
+        let fields = form.elements;
 
-        html.find(".close-button").click(this._onCloseClicked.bind(this));
-        saveButton.click(this._onSaveClicked.bind(this));
+        this._background.name        = fields.name.value;
+        this._background.key         = fields.key.value;
+        this._background.index       = parseInt(fields.index.value);
+        this._background.unique      = fields.unique.checked;
+        this._background.description = fields.description.value;
 
-        nameField.addEventListener("input", this._onNameChanged.bind(this));
-        saveButton[0].disabled = (nameField.value.trim() === "");
-
-        if(this.isNewOrigin) {
-            nameField.addEventListener("input", (event) => {
-                this._updateKey(event, nameField, keyField);
-            });
-        }
-
-        if(keyField.value.trim() === "") {
-            this.object.key = keyField.value = stringToKey(nameField.value);
-        }
-
-        super.activateListeners(html);
-    }
-
-    async _updateObject(event, formData) {
-        this.object.index              = formData.index;
-        this.object.key                = formData.key;
-        this.object.name               = formData.name;
-        this.object.stats.charisma     = formData.charisma;
-        this.object.stats.constitution = formData.constitution;
-        this.object.stats.dexterity    = formData.dexterity;
-        this.object.stats.intelligence = formData.intelligence;
-        this.object.stats.strength     = formData.strength;
-        this.object.stats.wisdom       = formData.wisdom;
-        this.object.unique             = formData.unique;
-        if(formData.description) {
-            this.object.description = formData.description;
-        }
-        return;
+        STAT_ATTRIBUTES.forEach((attribute) => {
+            this._background.stats[attribute] = fields[attribute].value;
+        });
     }
 
     _onCloseClicked(event) {
@@ -138,18 +143,17 @@ export default class BackgroundDialog extends FormApplication {
     }
 
     _onNameChanged(event) {
-        let button = this.form.querySelector('.save-button');
-        let field  = this.form.querySelector('input[name="name"]')
+        let button = this.element.querySelector('.save-button');
+        let field  = this.element.querySelector('input[name="name"]')
 
         button.disabled = (field.value.trim() === "");
     }
 
     _onSaveClicked(event) {
         event.preventDefault();
-        this.submit().then(() => {
-            this._saveBackground();
-            this.close();
-        });
+        this._readForm();
+        this._saveBackground();
+        this.close();
     }
 
 
@@ -171,50 +175,31 @@ export default class BackgroundDialog extends FormApplication {
         }
     }
 
-    _updateKey(event, nameField, keyField) {
+    _updateKey(nameField, keyField) {
         keyField.value = `${this.originId}-${stringToKey(nameField.value)}`;
     }
 
-    static buildForOrigin(element, background, options) {
+    static async buildForOrigin(element, background) {
         let origin = game.items.find((a) => a.id === element.dataset.origin);
 
         if(origin) {
-            let settings = Object.assign({}, options);
-            let data     = {background:  background,
-                            description: options.description,
-                            originId:    origin.id};
-
-            settings.data      = data;
-            settings.newOrigin = false;
-            settings.originId  = origin.id;
-            settings.title     = game.i18n.localize(`bsh.dialogs.titles.background`);
-            return(renderTemplate("systems/black-sword-hack-mod/templates/dialogs/background.html", data)
-                       .then((content) => {
-                                 settings.content = content;
-                                 return(new BackgroundDialog(settings));
-                             }));   
+            return(new BackgroundDialog({background:  background,
+                                         originId:    origin.id,
+                                         newOrigin:   false,
+                                         title:       game.i18n.localize(`bsh.dialogs.titles.background`)}));
         } else {
             console.error(`Unable to locate origin id '${element.dataset.origin}'.`);
         }
     }
 
-    static buildForNewOrigin(element, options) {
+    static async buildForNewOrigin(element, options) {
         let origin = game.items.find((a) => a.id === element.dataset.origin);
 
         if(origin) {
-            let settings = Object.assign({}, options);
-            let data     = {description: options.description,
-                            originId: origin.id};
-
-            settings.data      = data;
-            settings.newOrigin = true;
-            settings.originId  = origin.id;
-            settings.title     = game.i18n.localize(`bsh.dialogs.titles.background`);
-            return(renderTemplate("systems/black-sword-hack-mod/templates/dialogs/background.html", data)
-                       .then((content) => {
-                                 settings.content = content;
-                                 return(new BackgroundDialog(settings));
-                             }));   
+            return(new BackgroundDialog({background:  {},
+                                         originId:    origin.id,
+                                         newOrigin:   true,
+                                         title:       game.i18n.localize(`bsh.dialogs.titles.background`)}));
         } else {
             console.error(`Unable to locate origin id '${element.dataset.origin}'.`);
         }

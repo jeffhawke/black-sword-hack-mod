@@ -93,7 +93,7 @@ export default class OriginSheet extends foundry.applications.api.HandlebarsAppl
 
         event.preventDefault();
         if(background) {
-            BackgroundDialog.buildForOrigin(event.currentTarget, JSON.parse(background), {}).then((dialog) => dialog.render(true));
+            BackgroundDialog.buildForOrigin(event.currentTarget, JSON.parse(background), {}).then((dialog) => dialog.render({force: true}));
         } else {
             console.error(`Background key '${key}' not found for origin id '${origin.id}'.`);
         }
@@ -101,6 +101,6 @@ export default class OriginSheet extends foundry.applications.api.HandlebarsAppl
 
     _onNewBackgroundClicked(event) {
         event.preventDefault();
-        BackgroundDialog.buildForNewOrigin(event.currentTarget, {}).then((dialog) => dialog.render(true));
+        BackgroundDialog.buildForNewOrigin(event.currentTarget, {}).then((dialog) => dialog.render({force: true}));
     }
 }

@@ -6,7 +6,7 @@
             <label class="bsh-label">{{localize "bsh.fields.labels.name"}}</label>
             <input autofocus type="text" name="name" value="{{object.name}}">
         </div>
-        <input type="hidden" name="key" value={{object.key}}>
+        <input type="hidden" name="key" value="{{object.key}}">
 
         <label class="bsh-label">{{localize "bsh.headers.statBonusValues"}}</label>
         <div class="bsh-backgrounds-stats-list">
@@ -62,7 +62,7 @@
 
         <div class="bsh-field">
             <label class="bsh-label">{{localize "bsh.fields.labels.description"}}</label>
-            {{editor object.description button=true collaborate=false editable=true engine="prosemirror" target="description"}}
+            <prose-mirror name="description" value="{{object.description}}" toggled>{{{object.description}}}</prose-mirror>
         </div>
 
         <hr>

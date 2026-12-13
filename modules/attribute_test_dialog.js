@@ -1,22 +1,28 @@
 import {logAttributeTest, logAttackRoll} from './chat_messages.js';
 import {calculateCharacterData, rollEm} from './shared.js';
 
-export default class AttributeTestDialog extends Dialog {
-    constructor(actor, attribute, settings, options={}) {
-        let buttons = {rollIt: {callback: () => this._onRollIt(),
-                                label: game.i18n.localize("bsh.buttons.rollIt")}};
+export default class AttributeTestDialog extends foundry.applications.api.DialogV2 {
+    constructor(actor, attribute, settings={}, options={}) {
+        let buttons = [{action:   "rollIt",
+                        callback: () => this._onRollIt(),
+                        default:  true,
+                        label:    game.i18n.localize("bsh.buttons.rollIt")}];
 
-        super(Object.assign({}, settings, {buttons: buttons}));
+        super(Object.assign({}, settings, {buttons: buttons,
+                                           window:  {title: settings.title}}));
         this._actor     = actor;
         this._attribute = attribute;
         this._options   = options;
         this._settings  = settings;
     }
 
-    activateListeners(html) {
-        html.find('input[name="threat"]').on("change", this._onNumberChanged.bind(this));
-        html.find('input[name="opponent"]').on("change", this._onNumberChanged.bind(this));
-        super.activateListeners(html);
+    /** @override */
+    _onRender(context, options) {
+        super._onRender(context, options);
+
+        this.element.querySelectorAll('input[name="threat"], input[name="opponent"]').forEach((element) => {
+            element.addEventListener("change", this._onNumberChanged.bind(this));
+        });
     }
 
     get actor() {
@@ -24,8 +30,7 @@ export default class AttributeTestDialog extends Dialog {
     }
 
     get adjustment() {
-        // let value = this.element[0].querySelector('input[name="adjustment"]').value.trim();
-        let value = this.element[0].querySelector('select[name="adjustment"]').value;
+        let value = this.element.querySelector('select[name="adjustment"]').value;
 
         if(value !== "") {
             return(parseInt(value));
@@ -47,11 +52,11 @@ export default class AttributeTestDialog extends Dialog {
     }
 
     get rollType() {
-        return(this.element[0].querySelector('select[name="type"]').value);
+        return(this.element.querySelector('select[name="type"]').value);
     }
 
     get threat() {
-        let opponentString = this.element[0].querySelector('input[name="opponent"]').value.trim();
+        let opponentString = this.element.querySelector('input[name="opponent"]').value.trim();
         let opponentValue = parseInt(opponentString);
         if(opponentValue<0) {
             opponentValue = 0;
@@ -106,11 +111,11 @@ export default class AttributeTestDialog extends Dialog {
         if(threatLevel<0) {
             threatLevel = 0;
         }
-        this.element[0].querySelector('span[name="threat"]').innerText = threatLevel;
+        this.element.querySelector('span[name="threat"]').innerText = threatLevel;
 
     }
 
-    static build(actor, attribute, options={}) {
+    static async build(actor, attribute, options={}) {
         let settings = Object.assign({}, options);
         let data     = {adjustment:    (settings.adjustment || 0),
                         attribute:     game.i18n.localize(`bsh.attributes.${attribute}.long`),
@@ -123,17 +128,16 @@ export default class AttributeTestDialog extends Dialog {
                         type:          (settings.rollType || "standard")};
 
         calculateCharacterData(actor, CONFIG.configuration);
-        data.score     = (actor.system.calculated || actor.system.calculated)[attribute];
+        let calculated = actor.system.calculated || actor.system.attributes;
+        data.score     = calculated[attribute];
         if (settings.isWeaponRoll) {
             settings.title = actor.name + " : " + game.i18n.localize(`bsh.rolls.attacks.${attribute}.title`)
         } else {
             settings.title = actor.name + " : " + game.i18n.localize(`bsh.rolls.tests.${attribute}.title`);
         }
 
-        return(renderTemplate("systems/black-sword-hack-mod/templates/roll-modal.html", data)
-                   .then((content) => {
-                             settings.content = content;
-                             return(new AttributeTestDialog(actor, attribute, settings, options));
-                         }));   
+        settings.content = await foundry.applications.handlebars.renderTemplate("systems/black-sword-hack-mod/templates/roll-modal.html", data);
+
+        return(new AttributeTestDialog(actor, attribute, settings, options));
     }
 }

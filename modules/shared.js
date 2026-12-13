@@ -803,10 +803,9 @@ export function onInfoIconClicked(event) {
         content = game.i18n.localize("bsh.creatures.actions.info.noDescription")
     }
     content = `<div class="bsh-action-description">${content}<div><br>`;
-    Dialog.prompt({callback: () => {},
-                   content:  content,
-                   label:    game.i18n.localize("bsh.creatures.actions.info.dismiss"),
-                   title:    game.i18n.localize("bsh.creatures.actions.info.title")});
+    foundry.applications.api.DialogV2.prompt({content: content,
+                     ok:      {label: game.i18n.localize("bsh.creatures.actions.info.dismiss")},
+                     window:  {title: game.i18n.localize("bsh.creatures.actions.info.title")}});
 }
 
 /**
@@ -872,5 +871,5 @@ export function capitalize(text) {
  * attribute test roll.
  */
 export async function showAttributeRollModal(actor, attribute, title, options={}) {
-    AttributeTestDialog.build(actor, attribute, options).then((dialog) => dialog.render(true));
+    AttributeTestDialog.build(actor, attribute, options).then((dialog) => dialog.render({force: true}));
 }
