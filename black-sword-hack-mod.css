@@ -817,3 +817,54 @@ body.game .application.window-app.bsh-info-dialog > .window-content {
 .bsh-background-dialog prose-mirror {
     --min-height: 200px;
 }
+
+body.game .application.window-app.bsh-sheet,
+body.game .application.window-app.bsh-background-dialog,
+body.game .application.window-app.bsh-attribute-test-dialog,
+body.game .application.window-app.bsh-info-dialog {
+    color-scheme: light;
+}
+
+body.game .application.window-app.bsh-sheet select option,
+body.game .application.window-app.bsh-background-dialog select option,
+body.game .application.window-app.bsh-attribute-test-dialog select option {
+    color: var(--color-text-dark-primary);
+    background-color: var(--color-parchment, #f0ece0);
+}
+
+body.game .application.window-app .window-header {
+    flex: 0 0 var(--header-height);
+    padding: 0 0.5rem;
+    gap: 0.25rem;
+}
+
+body.game .application.window-app .window-header .window-title {
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+body.game .application.window-app .window-header button,
+body.game .application.window-app .window-header a {
+    flex: none;
+    width: auto;
+    min-width: unset;
+    height: auto;
+    min-height: unset;
+    margin: 0;
+    padding: 0.25rem;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+body.game .application.window-app prose-mirror button.toggle {
+    color: var(--color-text-dark-primary);
+}
