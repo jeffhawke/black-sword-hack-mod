@@ -1,6 +1,11 @@
 export default class SpellSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
+    /** @override */
+    get title() {
+        return(this.document.name || this.document.id);
+    }
+
     static DEFAULT_OPTIONS = {
-        classes:  ["sheet", "bsh", "bsh-sheet", "bsh-spell"],
+        classes:  ["app", "window-app", "sheet", "bsh", "bsh-sheet", "bsh-spell"],
         form:     {closeOnSubmit: false,
                    submitOnChange: true},
         position: {width: 500, height: 600},

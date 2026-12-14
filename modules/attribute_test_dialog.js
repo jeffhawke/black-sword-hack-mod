@@ -8,7 +8,8 @@ export default class AttributeTestDialog extends foundry.applications.api.Dialog
                         default:  true,
                         label:    game.i18n.localize("bsh.buttons.rollIt")}];
 
-        super(Object.assign({}, settings, {buttons: buttons,
+        super(Object.assign({}, settings, {classes: ["app", "window-app", "bsh-attribute-test-dialog"],
+                                           buttons: buttons,
                                            window:  {title: settings.title}}));
         this._actor     = actor;
         this._attribute = attribute;

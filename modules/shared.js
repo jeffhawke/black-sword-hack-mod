@@ -803,7 +803,8 @@ export function onInfoIconClicked(event) {
         content = game.i18n.localize("bsh.creatures.actions.info.noDescription")
     }
     content = `<div class="bsh-action-description">${content}<div><br>`;
-    foundry.applications.api.DialogV2.prompt({content: content,
+    foundry.applications.api.DialogV2.prompt({classes: ["app", "window-app", "bsh-info-dialog"],
+                     content: content,
                      ok:      {label: game.i18n.localize("bsh.creatures.actions.info.dismiss")},
                      window:  {title: game.i18n.localize("bsh.creatures.actions.info.title")}});
 }

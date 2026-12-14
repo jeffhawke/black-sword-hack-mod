@@ -1,8 +1,13 @@
 import {onInfoIconClicked} from "../shared.js";
 
 export default class CreatureSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
+    /** @override */
+    get title() {
+        return(this.document.name || this.document.id);
+    }
+
     static DEFAULT_OPTIONS = {
-        classes:  ["sheet", "bsh", "bsh-sheet", "bsh-character"],
+        classes:  ["app", "window-app", "sheet", "bsh", "bsh-sheet", "bsh-character"],
         form:     {closeOnSubmit: false,
                    submitOnChange: true},
         position: {width: 700,

@@ -806,10 +806,14 @@
     font-size: 80%;
 }
 
-.editor {
-    height: 200px;
+body.game .application.window-app.bsh-sheet > .window-content,
+body.game .application.window-app.bsh-background-dialog > .window-content,
+body.game .application.window-app.bsh-attribute-test-dialog > .window-content,
+body.game .application.window-app.bsh-info-dialog > .window-content {
+    overflow: hidden auto;
 }
 
-.editor-content {
-    height: 200px;
+.bsh-sheet prose-mirror,
+.bsh-background-dialog prose-mirror {
+    --min-height: 200px;
 }

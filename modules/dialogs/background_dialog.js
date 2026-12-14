@@ -18,10 +18,10 @@ const STAT_BONUS_VALUES = ["+3", "+2", "+1", "+0", "-1", "-2", "-3"];
 
 export default class BackgroundDialog extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2) {
     static DEFAULT_OPTIONS = {
-        classes:  ["dialog", "bsh-background-dialog"],
-        position: {width: 575, height: 550},
+        classes:  ["app", "window-app", "dialog", "bsh-background-dialog"],
+        position: {width: 575, height: 600},
         tag:      "div",
-        window:   {resizable: false}
+        window:   {resizable: true}
     };
 
     static PARTS = {

@@ -1,8 +1,13 @@
 import BackgroundDialog from "../dialogs/background_dialog.js";
 
 export default class OriginSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
+    /** @override */
+    get title() {
+        return(this.document.name || this.document.id);
+    }
+
     static DEFAULT_OPTIONS = {
-        classes:  ["sheet", "bsh", "bsh-sheet", "bsh-origin"],
+        classes:  ["app", "window-app", "sheet", "bsh", "bsh-sheet", "bsh-origin"],
         form:     {closeOnSubmit: false,
                    submitOnChange: true},
         position: {width: 700, height: 600},
