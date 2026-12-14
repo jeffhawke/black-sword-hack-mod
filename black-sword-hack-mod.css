@@ -868,3 +868,7 @@ body.game .application.window-app .window-header a {
 body.game .application.window-app prose-mirror:not([open]) button.toggle {
     color: var(--color-text-dark-primary);
 }
+
+body.game .application.window-app prose-mirror menu.editor-menu {
+    background: transparent;
+}
