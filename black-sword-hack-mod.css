@@ -865,6 +865,6 @@ body.game .application.window-app .window-header a {
     line-height: inherit;
 }
 
-body.game .application.window-app prose-mirror button.toggle {
+body.game .application.window-app prose-mirror:not([open]) button.toggle {
     color: var(--color-text-dark-primary);
 }

@@ -1,9 +1,4 @@
 export default class DemonSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
-    /** @override */
-    get title() {
-        return(this.document.name || this.document.id);
-    }
-
     static DEFAULT_OPTIONS = {
         classes:  ["app", "window-app", "sheet", "bsh", "bsh-sheet", "bsh-demon"],
         form:     {closeOnSubmit: false,
