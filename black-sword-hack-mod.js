@@ -2,6 +2,17 @@ import {BSHActor} from './modules/documents/bsh_actor.js';
 import BSHCombat from './modules/combat.js';
 import {BSHConfiguration} from './modules/configuration.js';
 import {CLASSIC_ORIGINS} from './modules/constants.js';
+import CharacterData from './modules/data/character-data.js';
+import CreatureData from './modules/data/creature-data.js';
+import {ConsumableData,
+        CreatureActionData,
+        DemonData,
+        EquipmentData,
+        GiftData,
+        OriginData,
+        SpellData,
+        SpiritData,
+        WeaponData} from './modules/data/item-data.js';
 import {migrateIfNeeded} from './modules/migrations.js';
 import {BSHItem} from './modules/documents/bsh_item.js';
 import CharacterSheet from './modules/sheets/character-sheet.js';
@@ -64,6 +75,18 @@ Hooks.once("init", function() {
     CONFIG.Combat.documentClass = BSHCombat;
     CONFIG.configuration        = BSHConfiguration;
     CONFIG.Item.documentClass   = BSHItem;
+
+    CONFIG.Actor.dataModels.character = CharacterData;
+    CONFIG.Actor.dataModels.creature  = CreatureData;
+    CONFIG.Item.dataModels.consumable = ConsumableData;
+    CONFIG.Item.dataModels.creature_action = CreatureActionData;
+    CONFIG.Item.dataModels.demon      = DemonData;
+    CONFIG.Item.dataModels.equipment  = EquipmentData;
+    CONFIG.Item.dataModels.gift       = GiftData;
+    CONFIG.Item.dataModels.origin     = OriginData;
+    CONFIG.Item.dataModels.spell      = SpellData;
+    CONFIG.Item.dataModels.spirit     = SpiritData;
+    CONFIG.Item.dataModels.weapon     = WeaponData;
 
     game.settings.register("black-sword-hack-mod", "customOrigins", {config:  true,
                                                                  default: false,

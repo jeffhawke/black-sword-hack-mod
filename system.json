@@ -17,6 +17,41 @@
   },
   "esmodules": ["black-sword-hack-mod.js"],
   "styles": ["black-sword-hack-mod.css"],
+  "documentTypes": {
+    "Actor": {
+      "character": {},
+      "creature": {
+        "htmlFields": ["description"]
+      }
+    },
+    "Item": {
+      "consumable": {
+        "htmlFields": ["description"]
+      },
+      "creature_action": {
+        "htmlFields": ["description"]
+      },
+      "demon": {
+        "htmlFields": ["description"]
+      },
+      "equipment": {
+        "htmlFields": ["description"]
+      },
+      "gift": {
+        "htmlFields": ["description"]
+      },
+      "origin": {},
+      "spell": {
+        "htmlFields": ["description"]
+      },
+      "spirit": {
+        "htmlFields": ["description"]
+      },
+      "weapon": {
+        "htmlFields": ["description"]
+      }
+    }
+  },
   "languages": [{
       "lang": "en",
       "name": "English",
