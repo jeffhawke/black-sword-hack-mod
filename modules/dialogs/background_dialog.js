@@ -128,7 +128,6 @@ export default class BackgroundDialog extends foundry.applications.api.Handlebar
 
         this._background.name        = fields.name.value;
         this._background.key         = fields.key.value;
-        this._background.index       = parseInt(fields.index.value);
         this._background.unique      = fields.unique.checked;
         this._background.description = fields.description.value;
 
@@ -158,21 +157,26 @@ export default class BackgroundDialog extends foundry.applications.api.Handlebar
 
 
     _saveBackground() {
-        let origin     = this.origin;
-        let background = this.background;
-        let updates    = {system: {backgrounds: []}};
+        let origin      = this.origin;
+        let background  = this.background;
+        let backgrounds = origin.system.backgrounds.map((entry) => JSON.parse(entry));
 
-        updates.system.backgrounds = origin.system.backgrounds.map((e) => e);
-        if(background.index === -1) {
-            background.index = updates.system.backgrounds.length;
-            updates.system.backgrounds.push(JSON.stringify(background));
+        if(this.isNewOrigin) {
+            backgrounds.push(background);
         } else {
-            updates.system.backgrounds[background.index] = JSON.stringify(background);
+            let index = backgrounds.findIndex((entry) => entry.key === background.key);
+
+            if(index === -1) {
+                console.error(`Background key '${background.key}' not found for origin id '${origin.id}'.`);
+                return;
+            }
+
+            backgrounds[index] = background;
         }
 
-        if(updates.system.backgrounds.length > 0) {
-            origin.update(updates, {diff: true});
-        }
+        backgrounds.forEach((entry, index) => entry.index = index);
+
+        origin.update({system: {backgrounds: backgrounds.map((entry) => JSON.stringify(entry))}}, {diff: true});
     }
 
     _updateKey(nameField, keyField) {

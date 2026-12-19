@@ -80,6 +80,7 @@ export default class OriginSheet extends foundry.applications.api.HandlebarsAppl
 
             console.log("KEYS:", keys);
             backgrounds = backgrounds.filter((e) => !keys.includes(e.key));
+            backgrounds.forEach((e, index) => e.index = index);
             console.log("BACKGROUNDS:", backgrounds);
             backgrounds = backgrounds.map((e) => JSON.stringify(e));
             this.item.update({system: {backgrounds: backgrounds}}, {diff: true})
