@@ -1,3 +1,5 @@
+import {scheduleCoinItemMigration} from '../shared.js';
+
 function choiceField() {
     const fields = foundry.data.fields;
 
@@ -59,6 +61,9 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
             if(!notes.startsWith(line)) {
                 source.equipmentNotes = notes === "" ? line : `${line}\n${notes}`;
             }
+
+            let amount = Number.parseInt(amounts[0], 10);
+            scheduleCoinItemMigration(source, Number.isNaN(amount) ? 0 : amount);
 
             delete source.coins;
         }

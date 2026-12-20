@@ -771,6 +771,80 @@ export async function decrementCoinAmount(itemId) {
 }
 
 /**
+ * Creates the 'Basic coin' item in the world item list. If a coin with that
+ * name already exists, the existing coin is returned and nothing is created.
+ */
+export async function createBasicCoin() {
+    let coin = game.items.find((item) => item.type === "coin" && item.name === "Basic coin");
+
+    if(coin) {
+        return(coin);
+    }
+
+    coin = await Item.create({
+        name:   "Basic coin",
+        type:   "coin",
+        system: {
+            description: "The most basic and worthless type of coin",
+            priority:    10,
+            amount:      0
+        }
+    });
+
+    return(coin);
+}
+
+const pendingCoinItemMigrations = [];
+
+/**
+ * Schedules the addition of a coin item to the character whose data is being
+ * migrated. Data migration is synchronous and has no access to the actor, so
+ * the item is attached once the game is ready (see below).
+ */
+export function scheduleCoinItemMigration(source, amount) {
+    pendingCoinItemMigrations.push({source: source, amount: amount});
+}
+
+/**
+ * Adds a 'Basic coin' item, carrying the given amount, to every character
+ * whose data migration scheduled one. Only the GM performs the update.
+ */
+export async function processPendingCoinItemMigrations() {
+    if(pendingCoinItemMigrations.length === 0) {
+        return;
+    }
+
+    let pending = pendingCoinItemMigrations.splice(0, pendingCoinItemMigrations.length);
+
+    if(!game.user.isGM) {
+        return;
+    }
+
+    let coin = await createBasicCoin();
+
+    if(!coin) {
+        console.error("Unable to create the 'Basic coin' item.");
+        return;
+    }
+
+    for(let entry of pending) {
+        let actor = game.actors.find((a) => a.type === "character" && a.system?._source === entry.source);
+
+        if(!actor) {
+            console.warn("Unable to locate the character for a pending coin item migration.");
+            continue;
+        }
+
+        let data = foundry.utils.deepClone(coin.toObject());
+        delete data._id;
+        data.system.amount = entry.amount;
+        await actor.createEmbeddedDocuments("Item", [data]);
+    }
+}
+
+Hooks.once("ready", processPendingCoinItemMigrations);
+
+/**
  * A function that combines localization of a message with interpolation of
  * context specific details. The localized string can have place holders within
  * its content that consist of a name enclosed in a set of '%' characters. The
