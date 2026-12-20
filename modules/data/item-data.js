@@ -1,3 +1,15 @@
+export class CoinData extends foundry.abstract.TypeDataModel {
+    static defineSchema() {
+        const fields = foundry.data.fields;
+
+        return({
+            description: new fields.HTMLField({required: true, initial: ""}),
+            priority:    new fields.NumberField({required: true, initial: 10}),
+            amount:      new fields.NumberField({required: true, initial: 0})
+        });
+    }
+}
+
 export class ConsumableData extends foundry.abstract.TypeDataModel {
     static defineSchema() {
         const fields = foundry.data.fields;

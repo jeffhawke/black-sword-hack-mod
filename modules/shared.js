@@ -741,6 +741,36 @@ export async function incrementItemQuantity(itemId) {
 }
 
 /**
+ * Increases the amount setting on a coin item. Negative amounts are allowed.
+ */
+export async function incrementCoinAmount(itemId) {
+    let item = getOwnedItemById(itemId);
+
+    if(item) {
+        let data = setObjectField("system.amount", item.system.amount + 1);
+        item.update(data, {diff: true});
+    } else {
+        console.error(`Unable to locate an owned item with the id '${itemId}'.`);
+        ui.notifications.error(game.i18n.localize("bsh.errors.items.owned.notFound"));
+    }
+}
+
+/**
+ * Decreases the amount setting on a coin item. Negative amounts are allowed.
+ */
+export async function decrementCoinAmount(itemId) {
+    let item = getOwnedItemById(itemId);
+
+    if(item) {
+        let data = setObjectField("system.amount", item.system.amount - 1);
+        item.update(data, {diff: true});
+    } else {
+        console.error(`Unable to locate an owned item with the id '${itemId}'.`);
+        ui.notifications.error(game.i18n.localize("bsh.errors.items.owned.notFound"));
+    }
+}
+
+/**
  * A function that combines localization of a message with interpolation of
  * context specific details. The localized string can have place holders within
  * its content that consist of a name enclosed in a set of '%' characters. The

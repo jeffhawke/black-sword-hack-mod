@@ -110,7 +110,6 @@ export function randomizeCharacter(actor) {
                     third:  ""
                 },
                 birth: "",
-                coins: {first: 0},
                 origin: ""};
 
     generateAttributeScores()
@@ -128,18 +127,6 @@ export function randomizeCharacter(actor) {
         })
         .then((backgrounds) => {
             data.backgrounds = backgrounds;
-            switch(data.origin) {
-                case "barbarian":
-                    data.coins.first = 25;
-                    break;
-
-                case "civilized":
-                    data.coins.first = 50;
-                    break;
-
-                default:
-                    data.coins.first = 100;
-            }
             return(data);
         })
         .then(async (data) => {

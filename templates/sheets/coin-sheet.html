@@ -1,0 +1,29 @@
+<div class="{{cssClass}}" data-id="{{item.id}}" autocomplete="off">
+    <div class="bsh-equipment-body">
+        <div>
+            <img src="{{item.img}}" data-edit="img" data-action="editImage" title="{{item.name}}">
+            <hr>
+
+            <div class="bsh-field">
+                <label class="bsh-label">{{localize "bsh.fields.labels.amount"}}</label>
+                <input type="number" name="system.amount" value="{{item.system.amount}}" class="bsh-input" />
+            </div>
+
+            <div class="bsh-field">
+                <label class="bsh-label">{{localize "bsh.fields.labels.priority"}}</label>
+                <input type="number" name="system.priority" value="{{item.system.priority}}" class="bsh-input" />
+            </div>
+        </div>
+
+        <div>
+            <div class="bsh-field">
+                <input class="bsh-enlarged-input" name="name" type="text" value="{{item.name}}" />
+            </div>
+
+            <div class="bsh-field">
+                <label for="system.description" class="bsh-label">{{localize "bsh.fields.labels.description"}}</label>
+                <prose-mirror class="content-sized" name="system.description" value="{{item.system.description}}" toggled>{{{item.system.description}}}</prose-mirror>
+            </div>
+        </div>
+    </div>
+</div>

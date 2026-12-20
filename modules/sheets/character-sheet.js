@@ -14,6 +14,7 @@ import {getCharacterBackgrounds,
 import {takeLongRest,
         takeShortRest} from '../rests.js';
 import {calculateCharacterData,
+        decrementCoinAmount,
         decrementItemQuantity,
         getActorById,
         getOwnedItemById,
@@ -23,6 +24,7 @@ import {calculateCharacterData,
         handleGenericDamageRollDieEvent,
         handleRollUsageDieEvent,
         handleWeaponRollEvent,
+        incrementCoinAmount,
         incrementItemQuantity,
         onInfoIconClicked,
         resetItemUsageDie,
@@ -62,6 +64,11 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
         context.cssClass      = "bsh bsh-sheet bsh-character bsh-character-sheet";
         context.customOrigins = game.settings.get("black-sword-hack-mod", "customOrigins");
 
+        if(!this._activeTab) {
+            this._activeTab = "front-page";
+        }
+        context.tabSelected = this._activeTab;
+
         Object.keys(data.stories).forEach((key) => data.stories[key].configuration = CONFIG.configuration);
 
         if(actor.type === "character") {
@@ -98,6 +105,8 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
         bind(".bsh-delete-item-icon", this._onDeleteItemClicked.bind(this));
         bind(".bsh-decrease-quantity-icon", this._onDecreaseItemQuantityClicked.bind(this));
         bind(".bsh-increase-quantity-icon", this._onIncreaseItemQuantityClicked.bind(this));
+        bind(".bsh-decrease-coin-amount-icon", this._onDecreaseCoinAmountClicked.bind(this));
+        bind(".bsh-increase-coin-amount-icon", this._onIncreaseCoinAmountClicked.bind(this));
         bind(".bsh-reset-usage-die-icon", this._onResetUsageDieClicked.bind(this));
         bind(".bsh-info-icon", onInfoIconClicked);
         bind(".bsh-item-name", this._onItemNameClicked.bind(this));
@@ -167,6 +176,30 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
             decrementItemQuantity(element.dataset.item);
         } else {
             console.error("Decrease of item quantity requested but requesting element has no item attribute.");
+        }
+        return(false);
+    }
+
+    _onDecreaseCoinAmountClicked(event) {
+        let element = event.currentTarget;
+
+        event.preventDefault();
+        if(element.dataset.item) {
+            decrementCoinAmount(element.dataset.item);
+        } else {
+            console.error("Decrease of coin amount requested but requesting element has no item attribute.");
+        }
+        return(false);
+    }
+
+    _onIncreaseCoinAmountClicked(event) {
+        let element = event.currentTarget;
+
+        event.preventDefault();
+        if(element.dataset.item) {
+            incrementCoinAmount(element.dataset.item);
+        } else {
+            console.error("Increase of coin amount requested but requesting element has no item attribute.");
         }
         return(false);
     }
@@ -371,9 +404,7 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
                 return(false);
             }
 
-            let data = {id: actor.id, system: {tabSelected: element.dataset.tab}};
-
-            actor.update(data, {diff: true});
+            this._activeTab = element.dataset.tab;
             this.selectTabLabel(element.dataset.tab, actor);
             this.showTabBody(element.dataset.tab, actor);
         }
@@ -449,6 +480,7 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
         calculateCharacterData(context, CONFIG.configuration);
 
         context.backgrounds = getCharacterBackgrounds(this.actor);
+        context.coins       = context.items.filter((item) => item.type === "coin").sort((lhs, rhs) => lhs.system.priority - rhs.system.priority);
         context.consumables = context.items.filter((item) => item.type === "consumable");
         context.demons      = context.items.filter((item) => item.type === "demon");
         context.equipment   = context.items.filter((item) => item.type === "equipment");

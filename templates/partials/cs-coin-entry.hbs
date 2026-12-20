@@ -1,0 +1,12 @@
+<div class="bsh-coin-entry-name">
+    <span class="bsh-item-name" data-item="{{_id}}">{{name}}</span>
+</div>
+<div class="bsh-coin-entry-amount bsh-text-truncated">
+    <center>{{system.amount}}</center>
+</div>
+<div class="bsh-coin-entry-actions">
+    <i class="fas fa-plus bsh-increase-coin-amount-icon bsh-action-icon" title="{{localize "bsh.fields.titles.incrementCoin"}}" data-item="{{_id}}"></i>
+    <i class="fas fa-minus bsh-decrease-coin-amount-icon bsh-action-icon" title="{{localize "bsh.fields.titles.decrementCoin"}}" data-item="{{_id}}"></i>
+    <i class="fas fa-info-circle bsh-info-icon" data-content="{{system.description}}"></i>
+    <i class="far fa-trash-alt bsh-delete-item-icon bsh-action-icon" title="{{localize "bsh.fields.titles.deleteCoin"}}" data-item="{{_id}}" data-type="{{type}}"></i>
+</div>

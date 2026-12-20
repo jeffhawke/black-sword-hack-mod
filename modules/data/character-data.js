@@ -46,6 +46,32 @@ function storySchema(index) {
 }
 
 export default class CharacterData extends foundry.abstract.TypeDataModel {
+    /**
+     * Convert data stored under the legacy character data model.
+     */
+    static migrateData(source) {
+        if(source.coins && typeof source.coins === "object") {
+            let types   = ["first", "second", "third", "fourth", "fifth"];
+            let amounts = types.map((type) => `${source.coins[type] ?? 0}`.trim() || "0");
+            let line    = `${game.i18n.localize("bsh.headers.coins")}: ${amounts.join(", ")}`;
+            let notes   = `${source.equipmentNotes ?? ""}`;
+
+            if(!notes.startsWith(line)) {
+                source.equipmentNotes = notes === "" ? line : `${line}\n${notes}`;
+            }
+
+            delete source.coins;
+        }
+
+        for(let key of ["gifts", "languages"]) {
+            if(Array.isArray(source[key])) {
+                source[key] = source[key].filter((entry) => `${entry}`.trim() !== "");
+            }
+        }
+
+        return super.migrateData(source);
+    }
+
     static defineSchema() {
         const fields = foundry.data.fields;
         let stories = {};
@@ -74,13 +100,6 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
                 third:  new fields.StringField({required: true, initial: ""})
             }),
             birth: new fields.StringField({required: true, initial: ""}),
-            coins: new fields.SchemaField({
-                first:  new fields.NumberField({required: true, initial: 0}),
-                second: new fields.NumberField({required: true, initial: 0}),
-                third:  new fields.NumberField({required: true, initial: 0}),
-                fourth: new fields.NumberField({required: true, initial: 0}),
-                fifth:  new fields.NumberField({required: true, initial: 0})
-            }),
             currentHitPoints: new fields.NumberField({required: true, initial: 0}),
             maximumHitPoints: new fields.NumberField({required: true, initial: 0}),
             description: new fields.StringField({required: true, initial: ""}),
@@ -91,9 +110,9 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
             doom: new fields.StringField({required: true, initial: "d6"}),
             equipmentNotes: new fields.StringField({required: true, initial: ""}),
             gifts: new fields.ArrayField(new fields.StringField(),
-                                          {required: true, initial: ["", "", "", "", ""]}),
+                                          {required: true, initial: []}),
             languages: new fields.ArrayField(new fields.StringField(),
-                                              {required: true, initial: ["", "", "", "", ""]}),
+                                              {required: true, initial: []}),
             languageNotes: new fields.StringField({required: true, initial: ""}),
             level: new fields.NumberField({required: true, initial: 1}),
             origin: new fields.StringField({required: true, initial: "barbarian"}),
@@ -102,8 +121,7 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
             summoning: new fields.SchemaField({
                 demon:  new fields.StringField({required: true, initial: "unused"}),
                 spirit: new fields.StringField({required: true, initial: "unused"})
-            }),
-            tabSelected: new fields.StringField({required: true, initial: "front-page"})
+            })
         });
     }
 }

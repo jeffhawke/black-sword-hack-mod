@@ -4,7 +4,8 @@ import {BSHConfiguration} from './modules/configuration.js';
 import {CLASSIC_ORIGINS} from './modules/constants.js';
 import CharacterData from './modules/data/character-data.js';
 import CreatureData from './modules/data/creature-data.js';
-import {ConsumableData,
+import {CoinData,
+        ConsumableData,
         CreatureActionData,
         DemonData,
         EquipmentData,
@@ -16,6 +17,7 @@ import {ConsumableData,
 import {migrateIfNeeded} from './modules/migrations.js';
 import {BSHItem} from './modules/documents/bsh_item.js';
 import CharacterSheet from './modules/sheets/character-sheet.js';
+import CoinSheet from './modules/sheets/coin-sheet.js';
 import ConsumableSheet from './modules/sheets/consumable-sheet.js';
 import CreatureActionSheet from './modules/sheets/creature-action-sheet.js';
 import CreatureSheet from './modules/sheets/creature-sheet.js';
@@ -49,6 +51,7 @@ async function preloadHandlebarsTemplates() {
                    "systems/black-sword-hack-mod/templates/partials/cs-background-tab-body.hbs",
                    "systems/black-sword-hack-mod/templates/partials/cs-backgrounds-classic.hbs",
                    "systems/black-sword-hack-mod/templates/partials/cs-base-attributes-list.hbs",
+                   "systems/black-sword-hack-mod/templates/partials/cs-coin-entry.hbs",
                    "systems/black-sword-hack-mod/templates/partials/cs-consumable-entry.hbs",
                    "systems/black-sword-hack-mod/templates/partials/cs-demon-entry.hbs",
                    "systems/black-sword-hack-mod/templates/partials/cs-equipment-entry.hbs",
@@ -78,6 +81,7 @@ Hooks.once("init", function() {
 
     CONFIG.Actor.dataModels.character = CharacterData;
     CONFIG.Actor.dataModels.creature  = CreatureData;
+    CONFIG.Item.dataModels.coin       = CoinData;
     CONFIG.Item.dataModels.consumable = ConsumableData;
     CONFIG.Item.dataModels.creature_action = CreatureActionData;
     CONFIG.Item.dataModels.demon      = DemonData;
@@ -131,6 +135,7 @@ Hooks.once("init", function() {
     }); 
 
     foundry.documents.collections.Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet);
+    foundry.documents.collections.Items.registerSheet("black-sword-hack-mod", CoinSheet, {types: ["coin"]});
     foundry.documents.collections.Items.registerSheet("black-sword-hack-mod", ConsumableSheet, {types: ["consumable"]});
     foundry.documents.collections.Items.registerSheet("black-sword-hack-mod", CreatureActionSheet, {types: ["creature_action"]});
     foundry.documents.collections.Items.registerSheet("black-sword-hack-mod", DemonSheet, {types: ["demon"]});
@@ -293,11 +298,11 @@ Hooks.once("init", function() {
     });
 
     Handlebars.registerHelper("tabLabelSelectionClass", function(name) {
-        return(this.actor.system.tabSelected === name ? "bsh-tab-selected" : "");
+        return(this.tabSelected === name ? "bsh-tab-selected" : "");
     });
 
     Handlebars.registerHelper("tabBodySelectionClass", function(name) {
-        return(this.actor.system.tabSelected === name ? "": "bsh-tab-hidden");
+        return(this.tabSelected === name ? "": "bsh-tab-hidden");
     });
 
     Handlebars.registerHelper("usageDie", function(die) {

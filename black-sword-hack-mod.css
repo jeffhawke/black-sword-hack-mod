@@ -273,10 +273,13 @@
     top: 5px;
 }
 
-.bsh-coins-container {
+.bsh-coin-entries {
     display: grid;
-    gap: 0px 5px;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    font-size: 1.1em;
+    gap: 5px 3px;
+    grid-template-columns: auto 75px 175px;
+    margin-bottom: 15px;
+    width: 98%;
 }
 
 .bsh-column-header {

@@ -1,6 +1,6 @@
 import {CLASSIC_ORIGIN_MAP} from './constants.js';
 
-const MIGRATIONS_VERSION  = 1;
+const MIGRATIONS_VERSION  = 2;
 const BACKGROUND_SLOTS    = ["first", "second", "third"];
 const CLASSIC_ORIGIN_KEYS = ["barbarian", "civilized", "decadent"];
 
@@ -164,6 +164,22 @@ function getNewBackgroundKey(oldKey) {
     return(newKey);
 }
 
+/**
+ * Write the cleaned system data of every character back to the database.
+ * Fields of the old character data model are pruned at load time, but they
+ * remain in the stored data until the document is saved again.
+ */
+async function saveNormalizedCharacterData() {
+    for(const actor of game.actors) {
+        if(actor.type !== "character") {
+            continue;
+        }
+
+        console.log(`Saving the normalized data of '${actor.name}' (id: ${actor.id}).`);
+        await actor.update({system: actor.system.toObject()}, {diff: true, recursive: false});
+    }
+}
+
 async function runMigrations() {
     console.log("Running migrations...");
 
@@ -171,6 +187,7 @@ async function runMigrations() {
     await updateClassicCharacterBackgrounds();
     await updateNewCharacterBackgrounds();
     await updateCharacterBirthPlaces();
+    await saveNormalizedCharacterData();
 
     console.log(`Migrations complete, data version ${MIGRATIONS_VERSION}.`);
 }

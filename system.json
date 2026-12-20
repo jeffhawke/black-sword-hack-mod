@@ -25,6 +25,9 @@
       }
     },
     "Item": {
+      "coin": {
+        "htmlFields": ["description"]
+      },
       "consumable": {
         "htmlFields": ["description"]
       },
