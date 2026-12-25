@@ -2,6 +2,7 @@ import {BSHConfiguration} from './configuration.js';
 import {generateBirthPlace,
         getBackgrounds,
         getOriginKeys} from './origins.js';
+import {createBasicCoin} from './shared.js';
 
 /**
  * A constant outlining attribute scores obtained from a 2d6 roll.
@@ -131,7 +132,51 @@ export function randomizeCharacter(actor) {
         })
         .then(async (data) => {
             await actor.update({system: data}, {diff: true});
+            await addStartingCoins(actor, data.origin);
         });
+}
+
+/**
+ * Returns the amount of starting coins for an origin, following the classic
+ * origins' starting money. Custom origins get the default amount.
+ */
+function startingCoinsForOrigin(origin) {
+    switch(origin) {
+        case "barbarian":
+            return(25);
+
+        case "civilized":
+            return(50);
+
+        default:
+            return(100);
+    }
+}
+
+/**
+ * Gives the character its starting coins. Creates the 'Basic coin' item in
+ * the world if it does not exist yet; updates the coin the character already
+ * owns, if any, instead of adding another one.
+ */
+async function addStartingCoins(actor, origin) {
+    let amount = startingCoinsForOrigin(origin);
+    let coin   = await createBasicCoin();
+
+    if(!coin) {
+        console.error("Unable to create the 'Basic coin' item.");
+        return;
+    }
+
+    let existing = actor.items.find((item) => item.type === "coin" && item.name === "Basic coin");
+
+    if(existing) {
+        await existing.update({system: {amount: amount}});
+    } else {
+        let data = foundry.utils.deepClone(coin.toObject());
+        delete data._id;
+        data.system.amount = amount;
+        await actor.createEmbeddedDocuments("Item", [data]);
+    }
 }
 
 /**
