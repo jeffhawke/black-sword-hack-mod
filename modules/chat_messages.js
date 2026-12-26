@@ -59,8 +59,10 @@ export function logAttackRoll(actorId, weaponId, isWithAdvantage=false, isWithDi
 
                 roll.terms[0].results.forEach(a => {
                     data.roll.rolled.push({result: a.result, active: a.active});
-                    critical.failure = critical.failure || (a.result == 20);
-                    critical.success = critical.success || (a.result == 1);
+                    if(a.active) {
+                        critical.failure = critical.failure || (a.result == 20);
+                        critical.success = critical.success || (a.result == 1);
+                    }
                 })
                 
                 data.roll.success = critical.success || (!critical.failure && attributes[attribute] > data.roll.result);
@@ -135,8 +137,10 @@ export function logAttributeTest(actor, attribute, isWithAdvantage=false, isWith
         
         roll.terms[0].results.forEach(a => {
             message.roll.rolled.push({result: a.result, active: a.active});
-            critical.failure = critical.failure || (a.result == 20);
-            critical.success = critical.success || (a.result == 1);
+            if(a.active) {
+                critical.failure = critical.failure || (a.result == 20);
+                critical.success = critical.success || (a.result == 1);
+            }
         })
         
         message.roll.result  = roll.total;
@@ -385,8 +389,10 @@ export function logDodgeRoll(actor, isWithAdvantage=false, isWithDisadvantage=fa
         
         roll.terms[0].results.forEach(a => {
             message.roll.rolled.push({result: a.result, active: a.active});
-            critical.failure = critical.failure || (a.result == 20);
-            critical.success = critical.success || (a.result == 1);
+            if(a.active) {
+                critical.failure = critical.failure || (a.result == 20);
+                critical.success = critical.success || (a.result == 1);
+            }
         });
         
         message.roll.success = critical.success || (!critical.failure && roll.total < attributes["dexterity"]);
@@ -497,8 +503,10 @@ export function logInitiativeRoll(event) {
             message.roll.result  = roll.total;
             roll.terms[0].results.forEach(a => {
                 message.roll.rolled.push({result: a.result, active: a.active});
-                critical.failure = critical.failure || (a.result == 20);
-                critical.success = critical.success || (a.result == 1);
+                if(a.active) {
+                    critical.failure = critical.failure || (a.result == 20);
+                    critical.success = critical.success || (a.result == 1);
+                }
             });
             message.roll.success = critical.success || (!critical.failure && roll.total < attributes["wisdom"]);
 
@@ -619,8 +627,10 @@ export function logParryRoll(actor, isWithAdvantage=false, isWithDisadvantage=fa
         message.roll.result  = roll.total;
         roll.terms[0].results.forEach(a => {
             message.roll.rolled.push({result: a.result, active: a.active});
-            critical.failure = critical.failure || (a.result == 20);
-            critical.success = critical.success || (a.result == 1);
+            if(a.active) {
+                critical.failure = critical.failure || (a.result == 20);
+                critical.success = critical.success || (a.result == 1);
+            }
         });
         message.roll.success = critical.success || (!critical.failure && roll.total < attributes["strength"]);
 
@@ -688,8 +698,10 @@ export function logPerceptionRoll(event) {
             message.roll.result  = roll.total;
             roll.terms[0].results.forEach(a => {
                 message.roll.rolled.push({result: a.result, active: a.active});
-                critical.failure = critical.failure || (a.result == 20);
-                critical.success = critical.success || (a.result == 1);
+                if(a.active) {
+                    critical.failure = critical.failure || (a.result == 20);
+                    critical.success = critical.success || (a.result == 1);
+                }
             });
             message.roll.success = critical.success || (!critical.failure && roll.total < attributes["intelligence"]);
 

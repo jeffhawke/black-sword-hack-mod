@@ -14,6 +14,7 @@ import {getCharacterBackgrounds,
 import {takeLongRest,
         takeShortRest} from '../rests.js';
 import {calculateCharacterData,
+        cleanseUnlistedActorItems,
         decrementCoinAmount,
         decrementItemQuantity,
         getActorById,
@@ -51,6 +52,8 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
 
     /** @override */
     async _prepareContext(options) {
+        await cleanseUnlistedActorItems(this.actor);
+
         const context = await super._prepareContext(options);
         const actor   = this.actor;
         const data    = actor.system;
@@ -76,7 +79,7 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
         }
 
         context.backgrounds.forEach((background) => {
-            let isClassic = !!background.localeKeys;
+            let isClassic = background.isClassic ?? !!background.localeKeys;
 
             background.label           = (isClassic ? game.i18n.localize(background.localeKeys.label) : background.name);
             background.descriptionText = (isClassic ? game.i18n.localize(background.localeKeys.description) : background.description);

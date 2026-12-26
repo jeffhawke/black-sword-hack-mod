@@ -57,8 +57,10 @@ export async function castSpell(spellId) {
 				message.roll.result  = roll.total;
 				roll.terms[0].results.forEach(a => {
 					message.roll.rolled.push({result: a.result, active: a.active});
-					critical.failure = critical.failure || (a.result == 20);
-					critical.success = critical.success || (a.result == 1);
+					if(a.active) {
+					    critical.failure = critical.failure || (a.result == 20);
+					    critical.success = critical.success || (a.result == 1);
+					}
 				});
 				message.fumble = critical.failure;
 				

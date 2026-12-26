@@ -1,4 +1,4 @@
-import {onInfoIconClicked} from "../shared.js";
+import {cleanseUnlistedActorItems, onInfoIconClicked} from "../shared.js";
 
 export default class CreatureSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
     static DEFAULT_OPTIONS = {
@@ -17,6 +17,8 @@ export default class CreatureSheet extends foundry.applications.api.HandlebarsAp
 
     /** @override */
     async _prepareContext(options) {
+        await cleanseUnlistedActorItems(this.actor);
+
         const context = await super._prepareContext(options);
 
         context.actor         = this.actor;

@@ -17,16 +17,19 @@ function getBackgrounds(firstOriginKey, ...otherOriginKeys) {
     let keys        = [firstOriginKey, ...otherOriginKeys];
     let origins     = getOrigins().filter((origin) => keys.includes(stringToKey(origin.name)));
 
+    let customOriginsActive = isCustomOriginsActive();
+
     origins.forEach((origin) => {
         (origin.system ? origin.system.backgrounds : origin.backgrounds).forEach((entry) => {
             let background = JSON.parse(entry);
 
-            if(!isCustomOriginsActive()) {
+            if(!customOriginsActive) {
                 background.origin = stringToKey(origin.name);
             } else {
                 background.origin = origin.id;
             }
             background.originName = origin.name;
+            background.isClassic  = !customOriginsActive;
             backgrounds.push(background);
         });
     });

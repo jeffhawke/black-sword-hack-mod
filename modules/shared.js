@@ -978,3 +978,25 @@ export function capitalize(text) {
 export async function showAttributeRollModal(actor, attribute, title, options={}) {
     AttributeTestDialog.build(actor, attribute, options).then((dialog) => dialog.render({force: true}));
 }
+
+
+/**
+ * Removes embedded items the actor sheet has no section for, so that they
+ * cannot linger on the actor unseen. Origins are world-level definitions and
+ * should never be embedded on an actor. Any further unlisted item type will
+ * be added to this list as it is identified.
+ */
+export async function cleanseUnlistedActorItems(actor) {
+    const unlistedTypes = ["origin"];
+
+    if(!actor.isOwner) {
+        return;
+    }
+
+    const itemIds = actor.items.filter((item) => unlistedTypes.includes(item.type)).map((item) => item.id);
+
+    if(itemIds.length > 0) {
+        console.log(`Removing ${itemIds.length} unlisted item(s) from actor '${actor.name}' (id: ${actor.id}).`);
+        await actor.deleteEmbeddedDocuments("Item", itemIds);
+    }
+}
