@@ -465,13 +465,13 @@ BSHConfiguration.levelSettings = [
   {level: 1, stories: 0},
   {level: 2, stories: 1},
   {level: 3, stories: 3},
-  {level: 4, stories: 7},
-  {level: 5, stories: 11},
-  {level: 6, stories: 16},
-  {level: 7, stories: 22},
-  {level: 8, stories: 29},
-  {level: 9, stories: 37},
-  {level: 10, stories: 46},
+  {level: 4, stories: 6},
+  {level: 5, stories: 10},
+  {level: 6, stories: 15},
+  {level: 7, stories: 21},
+  {level: 8, stories: 28},
+  {level: 9, stories: 36},
+  {level: 10, stories: 45},
 ];
 
 BSHConfiguration.languageList = {
