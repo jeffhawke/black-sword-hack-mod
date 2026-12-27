@@ -300,9 +300,13 @@
     display: grid;
     font-size: 1.1em;
     gap: 5px 3px;
-    grid-template-columns: auto 75px 75px 175px;
+    grid-template-columns: auto 75px 75px max-content;
     margin-bottom: 15px;
     width: 98%;
+}
+
+.bsh-consumable-entry-actions {
+    white-space: nowrap;
 }
 
 .bsh-consumable-sheet-body {
@@ -422,8 +426,12 @@
     display: grid;
     font-size: 1.1em;
     gap: 5px 3px;
-    grid-template-columns: auto 50px;
+    grid-template-columns: auto max-content;
     margin-bottom: 20px;
+}
+
+.bsh-equipment-entry-actions {
+    white-space: nowrap;
 }
 
 .bsh-altPopup-body {
