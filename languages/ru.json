@@ -409,12 +409,12 @@
       },
       "titles": {
         "calculatedAttribute": "Обратитесь к вкладке «Основное», чтобы изменить свои атрибуты.",
-        "addDrive": "Add a drive.",
-        "addLanguage": "Add a language.",
-        "deleteDrive": "Delete this drive.",
-        "deleteLanguage": "Delete this language.",
-        "editDrive": "Edit this drive.",
-        "editLanguage": "Edit this language.",
+        "addDrive": "Добавить мотивацию.",
+        "addLanguage": "Добавить язык.",
+        "deleteDrive": "Удалить эту мотивацию.",
+        "deleteLanguage": "Удалить этот язык.",
+        "editDrive": "Изменить эту мотивацию.",
+        "editLanguage": "Изменить этот язык.",
         "castSpell": "Применить это заклинание.",
         "criticalFailure": "Критический провал!",
         "criticalSuccess": "Критический успех!",
@@ -533,7 +533,7 @@
       "consumables": "Расходные материалы",
       "demonName": "Имя",
       "demons": "Демоны",
-      "drives": "Drives/Alignments/Objectives",
+      "drives": "Мотивации",
       "equipment": "Другое снаряжение",
       "gifts": "Дары",
       "itemName": "Предметы",
@@ -741,8 +741,8 @@
           "title": "Пользовательская предыстория персонажа"
         },
         "customAddons": {
-          "blurb": "Activate Custom Character addons, like Drives. If toggled off, the drives already in the actors stay put but are not shown.",
-          "title": "Custom Character Addons"
+          "blurb": "Активируйте пользовательские дополнения персонажа, такие как Мотивации. Если выключить, мотивации, уже сохранённые у персонажей, останутся, но не будут отображаться.",
+          "title": "Пользовательские дополнения персонажа"
         }
       }
     },

@@ -440,12 +440,12 @@
       },
       "titles": {
         "calculatedAttribute": "Consultez l'onglet Bases pour modifier vos attributs.",
-        "addDrive": "Add a drive.",
-        "addLanguage": "Add a language.",
-        "deleteDrive": "Delete this drive.",
-        "deleteLanguage": "Delete this language.",
-        "editDrive": "Edit this drive.",
-        "editLanguage": "Edit this language.",
+        "addDrive": "Ajouter une motivation.",
+        "addLanguage": "Ajouter une langue.",
+        "deleteDrive": "Supprimer cette motivation.",
+        "deleteLanguage": "Supprimer cette langue.",
+        "editDrive": "Modifier cette motivation.",
+        "editLanguage": "Modifier cette langue.",
         "castSpell": "Lancer ce sort.",
         "criticalFailure": "Échec critique !",
         "criticalSuccess": "Succès critique !",
@@ -564,7 +564,7 @@
       "consumables": "Consommables",
       "demonName": "Nom",
       "demons": "Démons",
-      "drives": "Drives/Alignments/Objectives",
+      "drives": "Motivations",
       "equipment": "Autres Équipements",
       "gifts": "Dons",
       "itemName": "Objet",
@@ -775,8 +775,8 @@
           "title": "Origines de Personnage Personnalisées"
         },
         "customAddons": {
-          "blurb": "Activate Custom Character addons, like Drives. If toggled off, the drives already in the actors stay put but are not shown.",
-          "title": "Custom Character Addons"
+          "blurb": "Activez les ajouts de personnage personnalisés, comme les Motivations. Si cette option est désactivée, les motivations déjà présentes sur les personnages sont conservées mais ne sont plus affichées.",
+          "title": "Ajouts de Personnage Personnalisés"
         }
       }
     },

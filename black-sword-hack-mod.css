@@ -903,7 +903,12 @@ body.game .application.window-app prose-mirror menu.editor-menu {
 }
 
 .bsh-drive-entry {
-    grid-template-columns: 1fr 1fr max-content;
+    grid-template-columns: auto max-content;
+}
+
+.bsh-language-entry.bsh-entry-new,
+.bsh-drive-entry.bsh-entry-new {
+    grid-template-columns: 1fr;
 }
 
 .bsh-language-text,

@@ -422,12 +422,12 @@
       },
       "titles": {
         "calculatedAttribute": "Consulta la scheda Basi per modificare le tue caratteristiche.",
-        "addDrive": "Add a drive.",
-        "addLanguage": "Add a language.",
-        "deleteDrive": "Delete this drive.",
-        "deleteLanguage": "Delete this language.",
-        "editDrive": "Edit this drive.",
-        "editLanguage": "Edit this language.",
+        "addDrive": "Aggiungi una motivazione.",
+        "addLanguage": "Aggiungi una lingua.",
+        "deleteDrive": "Elimina questa motivazione.",
+        "deleteLanguage": "Elimina questa lingua.",
+        "editDrive": "Modifica questa motivazione.",
+        "editLanguage": "Modifica questa lingua.",
         "castSpell": "Lancia questo incantesimo.",
         "criticalFailure": "Fallimento Critico!",
         "criticalSuccess": "Successo Critico!",
@@ -546,7 +546,7 @@
       "consumables": "Consumabili",
       "demonName": "Nome",
       "demons": "Demoni",
-      "drives": "Drives/Alignments/Objectives",
+      "drives": "Motivazioni",
       "equipment": "Altro Equipaggiamento",
       "gifts": "Doni",
       "itemName": "Oggetto",
@@ -757,8 +757,8 @@
           "title": "Origini dei Personaggi Personalizzate"
         },
         "customAddons": {
-          "blurb": "Activate Custom Character addons, like Drives. If toggled off, the drives already in the actors stay put but are not shown.",
-          "title": "Custom Character Addons"
+          "blurb": "Attiva le aggiunte personalizzate dei personaggi, come le Motivazioni. Se disattivata, le motivazioni già presenti nei personaggi restano ma non vengono mostrate.",
+          "title": "Aggiunte dei Personaggi Personalizzate"
         }
       }
     },

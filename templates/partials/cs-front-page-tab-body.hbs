@@ -130,8 +130,7 @@
             <div class="bsh-drive-entries">
             {{#each actor.system.drives as |drive index|}}
                 <div class="bsh-drive-entry" data-index="{{index}}">
-                    <span class="bsh-drive-text" data-index="{{index}}" data-part="0">{{drive.[0]}}</span>
-                    <span class="bsh-drive-text" data-index="{{index}}" data-part="1">{{drive.[1]}}</span>
+                    <span class="bsh-drive-text" data-index="{{index}}">{{drive}}</span>
                     <span class="bsh-entry-actions">
                         <i class="fas fa-pen bsh-edit-drive-icon bsh-action-icon" data-index="{{index}}" title="{{localize "bsh.fields.titles.editDrive"}}"></i>
                         <i class="far fa-trash-alt bsh-delete-drive-icon bsh-action-icon" data-index="{{index}}" title="{{localize "bsh.fields.titles.deleteDrive"}}"></i>

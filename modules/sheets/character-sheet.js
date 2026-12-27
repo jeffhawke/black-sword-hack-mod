@@ -257,11 +257,7 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
         }
 
         let index = Number(textElement.dataset.index);
-        let input = document.createElement("input");
-
-        input.type      = "text";
-        input.className = "bsh-language-input";
-        input.value     = textElement.textContent;
+        let input = this._createTextInput("bsh-language-input", textElement.textContent);
         textElement.replaceWith(input);
         input.focus();
         input.select();
@@ -280,39 +276,61 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
 
             let languages = [...this.actor.system.languages];
             let value     = input.value.trim();
-            if(value === "") {
-                languages.splice(index, 1);
-            } else if(languages[index] !== value) {
-                languages[index] = value;
-            } else {
+            if(languages[index] === value) {
                 await this.render();
                 return;
+            }
+            if(value === "") {
+                languages.splice(index, 1);
+            } else {
+                languages[index] = value;
             }
 
             await this.actor.update({"system.languages": languages});
         };
 
-        input.addEventListener("blur", () => finish(true));
-        input.addEventListener("keydown", (keyEvent) => {
-            if(keyEvent.key === "Enter") {
-                keyEvent.preventDefault();
-                finish(true);
-            } else if(keyEvent.key === "Escape") {
-                keyEvent.preventDefault();
-                finish(false);
-            }
-        });
+        this._bindTextInputEvents(input, finish);
     }
 
     async _onAddLanguageClicked(event) {
         event.preventDefault();
-        let languages = [...this.actor.system.languages, ""];
-
-        await this.actor.update({"system.languages": languages});
-        await this.render();
-        let textElement = this.element.querySelector(`.bsh-language-entry[data-index="${languages.length - 1}"] .bsh-language-text`);
-        this._beginLanguageEdit(textElement);
+        this._beginNewLanguageEdit();
         return(false);
+    }
+
+    _beginNewLanguageEdit() {
+        let entries   = this.element.querySelector(".bsh-language-entries");
+        let addButton = entries?.querySelector(".bsh-add-language-button");
+        if(!entries || !addButton) {
+            return;
+        }
+
+        let entry = document.createElement("div");
+        entry.className = "bsh-language-entry bsh-entry-new";
+        let input = this._createTextInput("bsh-language-input", "");
+        entry.appendChild(input);
+        entries.insertBefore(entry, addButton);
+        input.focus();
+        input.select();
+
+        let finished = false;
+        let finish = async (save) => {
+            if(finished) {
+                return;
+            }
+            finished = true;
+
+            let value = input.value.trim();
+            if(!save || value === "") {
+                entry.remove();
+                return;
+            }
+
+            let languages = [...this.actor.system.languages, value];
+            await this.actor.update({"system.languages": languages});
+        };
+
+        this._bindTextInputEvents(input, finish);
     }
 
     async _onDeleteLanguageClicked(event) {
@@ -342,25 +360,16 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
             return;
         }
 
-        let index        = Number(entry.dataset.index);
-        let textElements = entry.querySelectorAll(".bsh-drive-text");
-        let inputs       = [];
-
-        textElements.forEach((textElement) => {
-            let input = document.createElement("input");
-            input.type      = "text";
-            input.className = "bsh-drive-input";
-            input.value     = textElement.textContent;
-            textElement.replaceWith(input);
-            inputs.push(input);
-        });
-
-        if(inputs.length !== 2) {
+        let textElement = entry.querySelector(".bsh-drive-text");
+        if(!textElement) {
             return;
         }
 
-        inputs[0].focus();
-        inputs[0].select();
+        let index = Number(entry.dataset.index);
+        let input = this._createTextInput("bsh-drive-input", textElement.textContent);
+        textElement.replaceWith(input);
+        input.focus();
+        input.select();
 
         let finished = false;
         let finish = async (save) => {
@@ -374,45 +383,63 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
                 return;
             }
 
-            let drives = this.actor.system.drives.map((drive) => [...drive]);
-            let values = inputs.map((input) => input.value.trim());
-            if(drives[index][0] === values[0] && drives[index][1] === values[1]) {
+            let drives = [...this.actor.system.drives];
+            let value  = input.value.trim();
+            if(drives[index] === value) {
                 await this.render();
                 return;
             }
-            drives[index] = values;
+            if(value === "") {
+                drives.splice(index, 1);
+            } else {
+                drives[index] = value;
+            }
+
             await this.actor.update({"system.drives": drives});
         };
 
-        inputs.forEach((input) => {
-            input.addEventListener("keydown", (keyEvent) => {
-                if(keyEvent.key === "Enter") {
-                    keyEvent.preventDefault();
-                    finish(true);
-                } else if(keyEvent.key === "Escape") {
-                    keyEvent.preventDefault();
-                    finish(false);
-                }
-            });
-            input.addEventListener("blur", () => {
-                setTimeout(() => {
-                    if(!entry.contains(document.activeElement)) {
-                        finish(true);
-                    }
-                }, 0);
-            });
-        });
+        this._bindTextInputEvents(input, finish);
     }
 
     async _onAddDriveClicked(event) {
         event.preventDefault();
-        let drives = this.actor.system.drives.map((drive) => [...drive]);
-        drives.push(["", ""]);
-        await this.actor.update({"system.drives": drives});
-        await this.render();
-        let entry = this.element.querySelector(`.bsh-drive-entry[data-index="${drives.length - 1}"]`);
-        this._beginDriveEdit(entry);
+        this._beginNewDriveEdit();
         return(false);
+    }
+
+    _beginNewDriveEdit() {
+        let entries   = this.element.querySelector(".bsh-drive-entries");
+        let addButton = entries?.querySelector(".bsh-add-drive-button");
+        if(!entries || !addButton) {
+            return;
+        }
+
+        let entry = document.createElement("div");
+        entry.className = "bsh-drive-entry bsh-entry-new";
+        let input = this._createTextInput("bsh-drive-input", "");
+        entry.appendChild(input);
+        entries.insertBefore(entry, addButton);
+        input.focus();
+        input.select();
+
+        let finished = false;
+        let finish = async (save) => {
+            if(finished) {
+                return;
+            }
+            finished = true;
+
+            let value = input.value.trim();
+            if(!save || value === "") {
+                entry.remove();
+                return;
+            }
+
+            let drives = [...this.actor.system.drives, value];
+            await this.actor.update({"system.drives": drives});
+        };
+
+        this._bindTextInputEvents(input, finish);
     }
 
     async _onDeleteDriveClicked(event) {
@@ -420,10 +447,32 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
 
         event.preventDefault();
         let index  = Number(element.dataset.index);
-        let drives = this.actor.system.drives.map((drive) => [...drive]);
+        let drives = [...this.actor.system.drives];
         drives.splice(index, 1);
         await this.actor.update({"system.drives": drives});
         return(false);
+    }
+
+    _createTextInput(className, value) {
+        let input = document.createElement("input");
+
+        input.type      = "text";
+        input.className = className;
+        input.value     = value;
+        return(input);
+    }
+
+    _bindTextInputEvents(input, finish) {
+        input.addEventListener("blur", () => finish(true));
+        input.addEventListener("keydown", (keyEvent) => {
+            if(keyEvent.key === "Enter") {
+                keyEvent.preventDefault();
+                finish(true);
+            } else if(keyEvent.key === "Escape") {
+                keyEvent.preventDefault();
+                finish(false);
+            }
+        });
     }
 
     _onResetDarkPactClicked(event) {

@@ -409,12 +409,12 @@
       },
       "titles": {
         "calculatedAttribute": "Зверніться до вкладки «Основне», щоб змінити ваші характеристики.",
-        "addDrive": "Add a drive.",
-        "addLanguage": "Add a language.",
-        "deleteDrive": "Delete this drive.",
-        "deleteLanguage": "Delete this language.",
-        "editDrive": "Edit this drive.",
-        "editLanguage": "Edit this language.",
+        "addDrive": "Додати мотивацію.",
+        "addLanguage": "Додати мову.",
+        "deleteDrive": "Видалити цю мотивацію.",
+        "deleteLanguage": "Видалити цю мову.",
+        "editDrive": "Змінити цю мотивацію.",
+        "editLanguage": "Змінити цю мову.",
         "castSpell": "Накласти це заклинання.",
         "criticalFailure": "Критичний провал!",
         "criticalSuccess": "Критичний успіх!",
@@ -533,7 +533,7 @@
       "consumables": "Витратні матеріали",
       "demonName": "Ім'я",
       "demons": "Демони",
-      "drives": "Drives/Alignments/Objectives",
+      "drives": "Мотивації",
       "equipment": "Інше спорядження",
       "gifts": "Дари",
       "itemName": "Предмет",
@@ -741,8 +741,8 @@
           "title": "Власні походження персонажів"
         },
         "customAddons": {
-          "blurb": "Activate Custom Character addons, like Drives. If toggled off, the drives already in the actors stay put but are not shown.",
-          "title": "Custom Character Addons"
+          "blurb": "Увімкнути власні доповнення персонажа, наприклад Мотивації. Якщо вимкнути, мотивації, вже збережені в персонажів, залишаться, але не відображатимуться.",
+          "title": "Власні доповнення персонажа"
         }
       }
     },
