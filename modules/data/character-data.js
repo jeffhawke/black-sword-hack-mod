@@ -74,6 +74,21 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
             }
         }
 
+        if(`${source.languageNotes ?? ""}` !== "") {
+            let lines = `${source.languageNotes}`.split(/\r?\n/)
+                                                     .map((line) => line.trim())
+                                                     .filter((line) => line !== "");
+
+            if(lines.length > 0) {
+                if(!Array.isArray(source.languages)) {
+                    source.languages = [];
+                }
+                source.languages = source.languages.concat(lines);
+            }
+
+            source.languageNotes = "";
+        }
+
         return super.migrateData(source);
     }
 
@@ -113,6 +128,9 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
                 unarmed: new fields.StringField({required: true, initial: "d4"})
             }),
             doom: new fields.StringField({required: true, initial: "d6"}),
+            drives: new fields.ArrayField(
+                new fields.ArrayField(new fields.StringField({required: true, initial: ""})),
+                {required: true, initial: []}),
             equipmentNotes: new fields.StringField({required: true, initial: ""}),
             gifts: new fields.ArrayField(new fields.StringField(),
                                           {required: true, initial: []}),

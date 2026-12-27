@@ -409,6 +409,12 @@
       },
       "titles": {
         "calculatedAttribute": "Обратитесь к вкладке «Основное», чтобы изменить свои атрибуты.",
+        "addDrive": "Add a drive.",
+        "addLanguage": "Add a language.",
+        "deleteDrive": "Delete this drive.",
+        "deleteLanguage": "Delete this language.",
+        "editDrive": "Edit this drive.",
+        "editLanguage": "Edit this language.",
         "castSpell": "Применить это заклинание.",
         "criticalFailure": "Критический провал!",
         "criticalSuccess": "Критический успех!",
@@ -527,6 +533,7 @@
       "consumables": "Расходные материалы",
       "demonName": "Имя",
       "demons": "Демоны",
+      "drives": "Drives/Alignments/Objectives",
       "equipment": "Другое снаряжение",
       "gifts": "Дары",
       "itemName": "Предметы",
@@ -732,6 +739,10 @@
         "customOrigins": {
           "blurb": "Активируйте пользовательскую предысторию персонажа. Не переключайте это значение, если у вас уже есть созданные персонажи, так как это все сломает!",
           "title": "Пользовательская предыстория персонажа"
+        },
+        "customAddons": {
+          "blurb": "Activate Custom Character addons, like Drives. If toggled off, the drives already in the actors stay put but are not shown.",
+          "title": "Custom Character Addons"
         }
       }
     },

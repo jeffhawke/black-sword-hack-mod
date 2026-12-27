@@ -422,6 +422,12 @@
       },
       "titles": {
         "calculatedAttribute": "Consult the Basics tab to alter your attributes.",
+        "addDrive": "Add a drive.",
+        "addLanguage": "Add a language.",
+        "deleteDrive": "Delete this drive.",
+        "deleteLanguage": "Delete this language.",
+        "editDrive": "Edit this drive.",
+        "editLanguage": "Edit this language.",
         "castSpell": "Cast this spell.",
         "criticalFailure": "Critical Fail!",
         "criticalSuccess": "Critical Success!",
@@ -540,6 +546,7 @@
       "consumables": "Consumables",
       "demonName": "Name",
       "demons": "Demons",
+      "drives": "Drives/Alignments/Objectives",
       "equipment": "Other Equipment",
       "gifts": "Gifts",
       "itemName": "Item",
@@ -748,6 +755,10 @@
         "customOrigins": {
           "blurb": "Activate custom character origins. Don't toggle this if you already have characters created as this will break things!",
           "title": "Custom Character Origins"
+        },
+        "customAddons": {
+          "blurb": "Activate Custom Character addons, like Drives. If toggled off, the drives already in the actors stay put but are not shown.",
+          "title": "Custom Character Addons"
         }
       }
     },

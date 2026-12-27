@@ -1,6 +1,6 @@
 import {CLASSIC_ORIGIN_MAP} from './constants.js';
 
-const MIGRATIONS_VERSION  = 2;
+const MIGRATIONS_VERSION  = 3;
 const BACKGROUND_SLOTS    = ["first", "second", "third"];
 const CLASSIC_ORIGIN_KEYS = ["barbarian", "civilized", "decadent"];
 

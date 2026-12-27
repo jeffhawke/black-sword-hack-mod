@@ -422,6 +422,12 @@
       },
       "titles": {
         "calculatedAttribute": "Consulta la scheda Basi per modificare le tue caratteristiche.",
+        "addDrive": "Add a drive.",
+        "addLanguage": "Add a language.",
+        "deleteDrive": "Delete this drive.",
+        "deleteLanguage": "Delete this language.",
+        "editDrive": "Edit this drive.",
+        "editLanguage": "Edit this language.",
         "castSpell": "Lancia questo incantesimo.",
         "criticalFailure": "Fallimento Critico!",
         "criticalSuccess": "Successo Critico!",
@@ -540,6 +546,7 @@
       "consumables": "Consumabili",
       "demonName": "Nome",
       "demons": "Demoni",
+      "drives": "Drives/Alignments/Objectives",
       "equipment": "Altro Equipaggiamento",
       "gifts": "Doni",
       "itemName": "Oggetto",
@@ -748,6 +755,10 @@
         "customOrigins": {
           "blurb": "Attiva le origini personalizzate dei personaggi. Non attivare questa opzione se hai già personaggi creati, perché romperà le cose!",
           "title": "Origini dei Personaggi Personalizzate"
+        },
+        "customAddons": {
+          "blurb": "Activate Custom Character addons, like Drives. If toggled off, the drives already in the actors stay put but are not shown.",
+          "title": "Custom Character Addons"
         }
       }
     },

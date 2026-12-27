@@ -423,6 +423,12 @@
       },
       "titles": {
         "calculatedAttribute": "Consulta la pestaña Básico para modificar tus características.",
+        "addDrive": "Add a drive.",
+        "addLanguage": "Add a language.",
+        "deleteDrive": "Delete this drive.",
+        "deleteLanguage": "Delete this language.",
+        "editDrive": "Edit this drive.",
+        "editLanguage": "Edit this language.",
         "castSpell": "Lanzar este conjuro.",
         "criticalFailure": "¡Fallos crítico!",
         "criticalSuccess": "¡Éxito crítico!",
@@ -541,6 +547,7 @@
       "consumables": "Consumible",
       "demonName": "Nombre",
       "demons": "Demonios",
+      "drives": "Drives/Alignments/Objectives",
       "equipment": "Otro equipo",
       "gifts": "Dones",
       "itemName": "Objeto",
@@ -746,6 +753,10 @@
         "customOrigins": {
           "blurb": "Activar orígenes de personajes personalizados. ¡No actives esta opción si ya tienes personajes creados, ya que se romperán algunas cosas.",
           "title": "Orígenes de personajes personalizados"
+        },
+        "customAddons": {
+          "blurb": "Activate Custom Character addons, like Drives. If toggled off, the drives already in the actors stay put but are not shown.",
+          "title": "Custom Character Addons"
         }
       }
     },

@@ -99,6 +99,13 @@ Hooks.once("init", function() {
                                                                  scope:   "world",
                                                                  type:    Boolean});
 
+    game.settings.register("black-sword-hack-mod", "customAddons", {config:  true,
+                                                                 default: false,
+                                                                 hint:    game.i18n.localize("bsh.settings.options.customAddons.blurb"),
+                                                                 name:    game.i18n.localize("bsh.settings.options.customAddons.title"),
+                                                                 scope:   "world",
+                                                                 type:    Boolean});
+
     game.settings.register("black-sword-hack-mod", "migrationsVersion", {config:  false,
                                                                       default: 0,
                                                                       scope:   "world",

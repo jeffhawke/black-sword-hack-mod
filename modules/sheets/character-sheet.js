@@ -66,6 +66,7 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
         context.flags         = actor.flags;
         context.cssClass      = "bsh bsh-sheet bsh-character bsh-character-sheet";
         context.customOrigins = game.settings.get("black-sword-hack-mod", "customOrigins");
+        context.customAddons  = game.settings.get("black-sword-hack-mod", "customAddons");
 
         if(!this._activeTab) {
             this._activeTab = "front-page";
@@ -123,6 +124,14 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
         bind(".bsh-random-character-generator-button", this._onRandomizeMyCharacterClicked.bind(this));
         bind(".bsh-rest-icon", this._onTakeRestClicked.bind(this));
         bind(".bsh-triswitch-segment", this._onChangeTriswitchState.bind(this));
+        bind(".bsh-language-text", this._onLanguageTextClicked.bind(this));
+        bind(".bsh-edit-language-icon", this._onLanguageTextClicked.bind(this));
+        bind(".bsh-delete-language-icon", this._onDeleteLanguageClicked.bind(this));
+        bind(".bsh-add-language-button", this._onAddLanguageClicked.bind(this));
+        bind(".bsh-drive-text", this._onDriveTextClicked.bind(this));
+        bind(".bsh-edit-drive-icon", this._onDriveTextClicked.bind(this));
+        bind(".bsh-delete-drive-icon", this._onDeleteDriveClicked.bind(this));
+        bind(".bsh-add-drive-button", this._onAddDriveClicked.bind(this));
 
         initializeCollapsibles(htmlElement);
     }
@@ -227,6 +236,194 @@ export default class CharacterSheet extends foundry.applications.api.HandlebarsA
         if(actor) {
             randomizeCharacter(actor);
         }
+    }
+
+    _onLanguageTextClicked(event) {
+        let element = event.currentTarget;
+
+        event.preventDefault();
+        let textElement = element.classList.contains("bsh-language-text")
+                              ? element
+                              : element.closest(".bsh-language-entry")?.querySelector(".bsh-language-text");
+        if(textElement) {
+            this._beginLanguageEdit(textElement);
+        }
+        return(false);
+    }
+
+    _beginLanguageEdit(textElement) {
+        if(!textElement || textElement.tagName.toLowerCase() === "input") {
+            return;
+        }
+
+        let index = Number(textElement.dataset.index);
+        let input = document.createElement("input");
+
+        input.type      = "text";
+        input.className = "bsh-language-input";
+        input.value     = textElement.textContent;
+        textElement.replaceWith(input);
+        input.focus();
+        input.select();
+
+        let finished = false;
+        let finish = async (save) => {
+            if(finished) {
+                return;
+            }
+            finished = true;
+
+            if(!save) {
+                await this.render();
+                return;
+            }
+
+            let languages = [...this.actor.system.languages];
+            let value     = input.value.trim();
+            if(value === "") {
+                languages.splice(index, 1);
+            } else if(languages[index] !== value) {
+                languages[index] = value;
+            } else {
+                await this.render();
+                return;
+            }
+
+            await this.actor.update({"system.languages": languages});
+        };
+
+        input.addEventListener("blur", () => finish(true));
+        input.addEventListener("keydown", (keyEvent) => {
+            if(keyEvent.key === "Enter") {
+                keyEvent.preventDefault();
+                finish(true);
+            } else if(keyEvent.key === "Escape") {
+                keyEvent.preventDefault();
+                finish(false);
+            }
+        });
+    }
+
+    async _onAddLanguageClicked(event) {
+        event.preventDefault();
+        let languages = [...this.actor.system.languages, ""];
+
+        await this.actor.update({"system.languages": languages});
+        await this.render();
+        let textElement = this.element.querySelector(`.bsh-language-entry[data-index="${languages.length - 1}"] .bsh-language-text`);
+        this._beginLanguageEdit(textElement);
+        return(false);
+    }
+
+    async _onDeleteLanguageClicked(event) {
+        let element = event.currentTarget;
+
+        event.preventDefault();
+        let index     = Number(element.dataset.index);
+        let languages = [...this.actor.system.languages];
+        languages.splice(index, 1);
+        await this.actor.update({"system.languages": languages});
+        return(false);
+    }
+
+    _onDriveTextClicked(event) {
+        let element = event.currentTarget;
+
+        event.preventDefault();
+        let entry = element.closest(".bsh-drive-entry");
+        if(entry) {
+            this._beginDriveEdit(entry);
+        }
+        return(false);
+    }
+
+    _beginDriveEdit(entry) {
+        if(!entry || entry.querySelector("input")) {
+            return;
+        }
+
+        let index        = Number(entry.dataset.index);
+        let textElements = entry.querySelectorAll(".bsh-drive-text");
+        let inputs       = [];
+
+        textElements.forEach((textElement) => {
+            let input = document.createElement("input");
+            input.type      = "text";
+            input.className = "bsh-drive-input";
+            input.value     = textElement.textContent;
+            textElement.replaceWith(input);
+            inputs.push(input);
+        });
+
+        if(inputs.length !== 2) {
+            return;
+        }
+
+        inputs[0].focus();
+        inputs[0].select();
+
+        let finished = false;
+        let finish = async (save) => {
+            if(finished) {
+                return;
+            }
+            finished = true;
+
+            if(!save) {
+                await this.render();
+                return;
+            }
+
+            let drives = this.actor.system.drives.map((drive) => [...drive]);
+            let values = inputs.map((input) => input.value.trim());
+            if(drives[index][0] === values[0] && drives[index][1] === values[1]) {
+                await this.render();
+                return;
+            }
+            drives[index] = values;
+            await this.actor.update({"system.drives": drives});
+        };
+
+        inputs.forEach((input) => {
+            input.addEventListener("keydown", (keyEvent) => {
+                if(keyEvent.key === "Enter") {
+                    keyEvent.preventDefault();
+                    finish(true);
+                } else if(keyEvent.key === "Escape") {
+                    keyEvent.preventDefault();
+                    finish(false);
+                }
+            });
+            input.addEventListener("blur", () => {
+                setTimeout(() => {
+                    if(!entry.contains(document.activeElement)) {
+                        finish(true);
+                    }
+                }, 0);
+            });
+        });
+    }
+
+    async _onAddDriveClicked(event) {
+        event.preventDefault();
+        let drives = this.actor.system.drives.map((drive) => [...drive]);
+        drives.push(["", ""]);
+        await this.actor.update({"system.drives": drives});
+        await this.render();
+        let entry = this.element.querySelector(`.bsh-drive-entry[data-index="${drives.length - 1}"]`);
+        this._beginDriveEdit(entry);
+        return(false);
+    }
+
+    async _onDeleteDriveClicked(event) {
+        let element = event.currentTarget;
+
+        event.preventDefault();
+        let index  = Number(element.dataset.index);
+        let drives = this.actor.system.drives.map((drive) => [...drive]);
+        drives.splice(index, 1);
+        await this.actor.update({"system.drives": drives});
+        return(false);
     }
 
     _onResetDarkPactClicked(event) {

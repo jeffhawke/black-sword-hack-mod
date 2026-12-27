@@ -440,6 +440,12 @@
       },
       "titles": {
         "calculatedAttribute": "Consultez l'onglet Bases pour modifier vos attributs.",
+        "addDrive": "Add a drive.",
+        "addLanguage": "Add a language.",
+        "deleteDrive": "Delete this drive.",
+        "deleteLanguage": "Delete this language.",
+        "editDrive": "Edit this drive.",
+        "editLanguage": "Edit this language.",
         "castSpell": "Lancer ce sort.",
         "criticalFailure": "Échec critique !",
         "criticalSuccess": "Succès critique !",
@@ -558,6 +564,7 @@
       "consumables": "Consommables",
       "demonName": "Nom",
       "demons": "Démons",
+      "drives": "Drives/Alignments/Objectives",
       "equipment": "Autres Équipements",
       "gifts": "Dons",
       "itemName": "Objet",
@@ -766,6 +773,10 @@
         "customOrigins": {
           "blurb": "Activez les origines de personnage personnalisées. N'activez pas cette option si vous avez déjà créé des personnages, cela pourrait causer des problèmes !",
           "title": "Origines de Personnage Personnalisées"
+        },
+        "customAddons": {
+          "blurb": "Activate Custom Character addons, like Drives. If toggled off, the drives already in the actors stay put but are not shown.",
+          "title": "Custom Character Addons"
         }
       }
     },
